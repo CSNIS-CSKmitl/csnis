@@ -1,4 +1,5 @@
 import type { MonitoringProvider, NetworkSnapshot } from "./types";
+import { extractErrorInfo } from "$lib/error";
 // Point this at a same-origin backend that normalizes vendor data to NetworkSnapshot.
 // Keep monitoring credentials on that backend; never put API secrets in client code.
 export function createApiProvider(
@@ -11,8 +12,16 @@ export function createApiProvider(
         signal,
         headers: { Accept: "application/json" },
       });
-      if (!response.ok)
-        throw new Error(`Monitoring service returned ${response.status}.`);
+      if (!response.ok) {
+        const errorBody: unknown = await response.json().catch(() => null);
+        const info = extractErrorInfo(
+          errorBody,
+          `Monitoring service returned ${response.status}.`,
+        );
+        throw new Error(
+          info.requestId ? `${info.message} (Ref: ${info.requestId})` : info.message,
+        );
+      }
       const data: unknown = await response.json();
       if (!isSnapshot(data))
         throw new Error("Monitoring service returned an invalid snapshot.");

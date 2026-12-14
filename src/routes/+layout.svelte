@@ -1,14 +1,31 @@
 <script lang="ts">
   import '../app.css';
   import { page } from '$app/state';
+  import { onNavigate } from '$app/navigation';
   import { fly } from 'svelte/transition';
   import { CheckCircle2, AlertCircle, Info, X } from 'lucide-svelte';
-  import SiteHeader from '$lib/components/layout/SiteHeader.svelte';
-  import SiteFooter from '$lib/components/layout/SiteFooter.svelte';
+  import { AnnouncementCenter, SiteFooter, SiteHeader } from '$lib/components/layout';
   import { toasts, toast } from '$lib/toast';
-  import LegalConsent from '$lib/components/LegalConsent.svelte';
-  import AnnouncementCenter from '$lib/components/AnnouncementCenter.svelte';
+  import { LegalConsent } from '$lib/components/legal';
   let { children } = $props();
+
+  onNavigate((navigation) => {
+    if (!document.startViewTransition) return;
+    if (navigation.from?.url.pathname === navigation.to?.url.pathname) return;
+    if (
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      return;
+    }
+
+    return new Promise((resolve) => {
+      document.startViewTransition(async () => {
+        resolve();
+        await navigation.complete;
+      });
+    });
+  });
 </script>
 
 <SiteHeader />
@@ -33,10 +50,10 @@
       transition:fly={{ y: -24, duration: 220 }}
       role={item.type === 'error' ? 'alert' : 'status'}
       class="pointer-events-auto flex items-center gap-2.5 w-full rounded-xl border px-4 py-3 text-xs font-medium shadow-lg backdrop-blur-md {item.type === 'success'
-        ? 'border-emerald-200 bg-white/95 text-emerald-900'
+        ? 'border-emerald-200 bg-card/95 text-emerald-900 dark:border-emerald-900 dark:text-emerald-200'
         : item.type === 'error'
-          ? 'border-red-200 bg-white/95 text-red-900'
-          : 'border-slate-200 bg-white/95 text-slate-900'}"
+          ? 'border-red-200 bg-card/95 text-red-900 dark:border-red-900 dark:text-red-200'
+          : 'border-border bg-card/95 text-card-foreground'}"
     >
       {#if item.type === 'success'}
         <CheckCircle2 size={16} class="shrink-0 text-emerald-600" />
@@ -51,7 +68,7 @@
       <button
         type="button"
         onclick={() => toast.dismiss(item.id)}
-        class="shrink-0 rounded-md p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700 transition-colors cursor-pointer"
+        class="shrink-0 rounded-md p-1 text-muted-foreground hover:bg-muted hover:text-foreground transition-colors cursor-pointer"
         aria-label="Dismiss notification"
       >
         <X size={14} />

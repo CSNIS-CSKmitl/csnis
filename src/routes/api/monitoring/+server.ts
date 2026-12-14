@@ -13,6 +13,7 @@ import { promisify } from "util";
 import fs from "fs";
 import path from "path";
 import { hasTopologySession } from "$lib/server/topology-auth";
+import { AppError, jsonErrorResponse } from "$lib/server/error";
 
 const execFileAsync = promisify(execFile);
 
@@ -80,7 +81,12 @@ async function probeTarget(
           resolve({ status: "offline", latency: 0 });
         });
         req.end();
-      } catch {
+      } catch (err) {
+        console.warn(
+          "[monitoring] Invalid HTTP probe URL:",
+          address,
+          err instanceof Error ? err.message : err,
+        );
         resolve({ status: "offline", latency: 0 });
       }
     });
@@ -122,7 +128,15 @@ async function probeTarget(
     } else {
       return { status: "offline", latency: 0 };
     }
-  } catch {
+  } catch (err) {
+    const errno = (err as NodeJS.ErrnoException)?.code;
+    if (errno === "ENOENT" || errno === "EACCES") {
+      console.warn(
+        "[monitoring] Ping command unavailable:",
+        errno,
+        err instanceof Error ? err.message : err,
+      );
+    }
     return { status: "offline", latency: 0 };
   }
 }
@@ -181,7 +195,11 @@ async function fetchOpnsenseStats(): Promise<{
                   utilization: util,
                   details: "OPNsense REST API connected successfully.",
                 });
-              } catch {
+              } catch (err) {
+                console.warn(
+                  "[monitoring] OPNsense API returned non-JSON body:",
+                  err instanceof Error ? err.message : err,
+                );
                 resolve({
                   status: "online",
                   latency,
@@ -219,146 +237,178 @@ async function fetchOpnsenseStats(): Promise<{
 
       req.end();
     });
-  } catch {
+  } catch (err) {
+    console.warn(
+      "[monitoring] OPNsense stats request setup failed:",
+      err instanceof Error ? err.message : err,
+    );
     return null;
   }
 }
 
 export const GET: RequestHandler = async (event) => {
-  if (!hasTopologySession(event))
-    return json(
-      { error: "Topology authentication required." },
-      { status: 401 },
+  if (!hasTopologySession(event)) {
+    return jsonErrorResponse(
+      new AppError("Topology authentication required.", {
+        status: 401,
+        code: "TOPOLOGY_AUTH_REQUIRED",
+      }),
+      { event },
     );
-  const now = new Date();
-  const rawRange = event.url.searchParams.get("range");
-  const range: StatsTimeRange = isValidTimeRange(rawRange) ? rawRange : "today";
+  }
 
-  const opnsenseApiResult = await fetchOpnsenseStats();
-  const serverTopology = loadServerTopology();
+  try {
+    const now = new Date();
+    const rawRange = event.url.searchParams.get("range");
+    const range: StatsTimeRange = isValidTimeRange(rawRange) ? rawRange : "today";
 
-  // Probe each device from server-persisted topology.json
-  const devices: NetworkDevice[] = await Promise.all(
-    serverTopology.devices.map(async (device) => {
-      const targetAddress = device.address;
-      if (device.id === "opnsense" && opnsenseApiResult) {
-        return {
-          ...device,
-          status: opnsenseApiResult.status,
-          latency: opnsenseApiResult.latency,
-          utilization: opnsenseApiResult.utilization ?? device.utilization,
-        };
-      }
+    const opnsenseApiResult = await fetchOpnsenseStats();
+    const serverTopology = loadServerTopology();
 
-      // Linux Bridge or devices without IP (Unnumbered L2) always online
-      const isBridgeOrUnnumbered =
-        device.kind === "core" ||
-        device.name.toLowerCase().includes("bridge") ||
-        !targetAddress ||
-        targetAddress === "N/A" ||
-        targetAddress.toLowerCase().includes("l2") ||
-        targetAddress.toLowerCase().includes("bridge") ||
-        targetAddress.toLowerCase().includes("unnumbered");
+    // Probe each device from server-persisted topology.json
+    const devices: NetworkDevice[] = await Promise.all(
+      serverTopology.devices.map(async (device) => {
+        const targetAddress = device.address;
+        if (device.id === "opnsense" && opnsenseApiResult) {
+          return {
+            ...device,
+            status: opnsenseApiResult.status,
+            latency: opnsenseApiResult.latency,
+            utilization: opnsenseApiResult.utilization ?? device.utilization,
+          };
+        }
 
-      if (isBridgeOrUnnumbered) {
-        return {
-          ...device,
-          address: targetAddress || "Unnumbered (L2 Bridge)",
-          status: "online",
-          latency: 1,
-        };
-      }
+        // Linux Bridge or devices without IP (Unnumbered L2) always online
+        const isBridgeOrUnnumbered =
+          device.kind === "core" ||
+          device.name.toLowerCase().includes("bridge") ||
+          !targetAddress ||
+          targetAddress === "N/A" ||
+          targetAddress.toLowerCase().includes("l2") ||
+          targetAddress.toLowerCase().includes("bridge") ||
+          targetAddress.toLowerCase().includes("unnumbered");
 
-      const probe = await probeTarget(targetAddress);
-      return {
-        ...device,
-        status: probe.status,
-        latency: probe.latency,
-      };
-    }),
-  );
-
-  const deviceIdSet = new Set(devices.map((d) => d.id));
-  const firstDeviceId = devices[0]?.id || "";
-
-  // Compute dynamic link status based on current probed device statuses (filter orphan links)
-  const links: NetworkLink[] = serverTopology.links
-    .filter(
-      (link) => deviceIdSet.has(link.source) && deviceIdSet.has(link.target),
-    )
-    .map((link) => {
-      const sDev = devices.find((d) => d.id === link.source);
-      const tDev = devices.find((d) => d.id === link.target);
-      const isOffline =
-        sDev?.status === "offline" ||
-        tDev?.status === "offline" ||
-        link.status === "offline";
-      return {
-        ...link,
-        status: isOffline ? ("offline" as const) : ("online" as const),
-      };
-    });
-
-  const activeDeviceId = deviceIdSet.has("opnsense")
-    ? "opnsense"
-    : firstDeviceId;
-  const nowIso = now.toISOString();
-
-  await recordMonitoringSamples(devices, nowIso);
-  const samples = await loadMonitoringSamples(range, now);
-  const stats = computeMonitoringStats(
-    { devices, links, timestamp: nowIso },
-    samples,
-    range,
-    now,
-  );
-
-  const message = opnsenseApiResult?.details
-    ? `Live Monitoring active. ${opnsenseApiResult.details}`
-    : "Live System Monitoring active. Server topology loaded and probed.";
-
-  const snapshot: NetworkSnapshot & {
-    mapConfig?: ServerTopologyData["mapConfig"];
-  } = {
-    devices,
-    links,
-    events: activeDeviceId
-      ? [
-          {
-            id: `api-evt-${Date.now()}`,
-            timestamp: nowIso,
+        if (isBridgeOrUnnumbered) {
+          return {
+            ...device,
+            address: targetAddress || "Unnumbered (L2 Bridge)",
             status: "online",
-            message,
-            deviceId: activeDeviceId,
-          },
-        ]
-      : [],
-    timestamp: nowIso,
-    source: "api",
-    realtime: true,
-    samples,
-    stats,
-    mapConfig: serverTopology.mapConfig,
-  };
+            latency: 1,
+          };
+        }
 
-  return json(snapshot);
+        const probe = await probeTarget(targetAddress);
+        return {
+          ...device,
+          status: probe.status,
+          latency: probe.latency,
+        };
+      }),
+    );
+
+    const deviceIdSet = new Set(devices.map((d) => d.id));
+    const firstDeviceId = devices[0]?.id || "";
+
+    // Compute dynamic link status based on current probed device statuses (filter orphan links)
+    const links: NetworkLink[] = serverTopology.links
+      .filter(
+        (link) => deviceIdSet.has(link.source) && deviceIdSet.has(link.target),
+      )
+      .map((link) => {
+        const sDev = devices.find((d) => d.id === link.source);
+        const tDev = devices.find((d) => d.id === link.target);
+        const isOffline =
+          sDev?.status === "offline" ||
+          tDev?.status === "offline" ||
+          link.status === "offline";
+        return {
+          ...link,
+          status: isOffline ? ("offline" as const) : ("online" as const),
+        };
+      });
+
+    const activeDeviceId = deviceIdSet.has("opnsense")
+      ? "opnsense"
+      : firstDeviceId;
+    const nowIso = now.toISOString();
+
+    await recordMonitoringSamples(devices, nowIso);
+    const samples = await loadMonitoringSamples(range, now);
+    const stats = computeMonitoringStats(
+      { devices, links, timestamp: nowIso },
+      samples,
+      range,
+      now,
+    );
+
+    const message = opnsenseApiResult?.details
+      ? `Live Monitoring active. ${opnsenseApiResult.details}`
+      : "Live System Monitoring active. Server topology loaded and probed.";
+
+    const snapshot: NetworkSnapshot & {
+      mapConfig?: ServerTopologyData["mapConfig"];
+    } = {
+      devices,
+      links,
+      events: activeDeviceId
+        ? [
+            {
+              id: `api-evt-${Date.now()}`,
+              timestamp: nowIso,
+              status: "online",
+              message,
+              deviceId: activeDeviceId,
+            },
+          ]
+        : [],
+      timestamp: nowIso,
+      source: "api",
+      realtime: true,
+      samples,
+      stats,
+      mapConfig: serverTopology.mapConfig,
+    };
+
+    return json(snapshot);
+  } catch (err) {
+    return jsonErrorResponse(err, {
+      event,
+      status: 500,
+      code: "MONITORING_FETCH_FAILED",
+      message: "Failed to load network monitoring snapshot.",
+      context: "GET /api/monitoring",
+    });
+  }
 };
 
 export const POST: RequestHandler = async (event) => {
-  if (!hasTopologySession(event))
-    return json(
-      { success: false, message: "Topology authentication required." },
-      { status: 401 },
+  if (!hasTopologySession(event)) {
+    return jsonErrorResponse(
+      new AppError("Topology authentication required.", {
+        status: 401,
+        code: "TOPOLOGY_AUTH_REQUIRED",
+      }),
+      { event },
     );
+  }
   const { request } = event;
   try {
-    const body = (await request.json()) as {
+    let body: {
       action?: string;
       targetIp?: string;
       devices?: NetworkDevice[];
       links?: NetworkLink[];
       mapConfig?: ServerTopologyData["mapConfig"];
     };
+    try {
+      body = (await request.json()) as typeof body;
+    } catch (err) {
+      throw new AppError("Malformed JSON request body.", {
+        status: 400,
+        code: "INVALID_JSON",
+        cause: err,
+      });
+    }
 
     if (body.action === "ping" && body.targetIp) {
       const result = await probeTarget(body.targetIp);
@@ -381,9 +431,12 @@ export const POST: RequestHandler = async (event) => {
           message: "Topology configuration saved on server successfully.",
         });
       }
-      return json(
-        { success: false, message: "Missing devices or links payload." },
-        { status: 400 },
+      return jsonErrorResponse(
+        new AppError("Missing devices or links payload.", {
+          status: 400,
+          code: "INVALID_TOPOLOGY_PAYLOAD",
+        }),
+        { event },
       );
     }
 
@@ -395,14 +448,20 @@ export const POST: RequestHandler = async (event) => {
       });
     }
 
-    return json({ success: false, message: "Invalid action" }, { status: 400 });
-  } catch (err) {
-    return json(
-      {
-        success: false,
-        message: "Failed to process request: " + (err as Error).message,
-      },
-      { status: 500 },
+    return jsonErrorResponse(
+      new AppError("Invalid action.", {
+        status: 400,
+        code: "INVALID_ACTION",
+      }),
+      { event },
     );
+  } catch (err) {
+    return jsonErrorResponse(err, {
+      event,
+      status: 500,
+      code: "MONITORING_ACTION_FAILED",
+      message: "Failed to process monitoring request.",
+      context: "POST /api/monitoring",
+    });
   }
 };

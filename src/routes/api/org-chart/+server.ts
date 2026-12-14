@@ -2,19 +2,40 @@ import { json } from "@sveltejs/kit";
 import type { RequestHandler } from "./$types";
 import { defaultOrgChartData, type OrgChartData } from "$lib/data/orgChart";
 import { loadServerOrgChart, saveServerOrgChart } from "$lib/server/dataStore";
+import { AppError, jsonErrorResponse } from "$lib/server/error";
 
-export const GET: RequestHandler = async () => {
-  const data = loadServerOrgChart();
-  return json(data);
+export const GET: RequestHandler = async (event) => {
+  try {
+    const data = loadServerOrgChart();
+    return json(data);
+  } catch (err) {
+    return jsonErrorResponse(err, {
+      event,
+      status: 500,
+      code: "ORG_CHART_LOAD_FAILED",
+      message: "Failed to load organization chart.",
+      context: "GET /api/org-chart",
+    });
+  }
 };
 
-export const POST: RequestHandler = async ({ request }) => {
+export const POST: RequestHandler = async (event) => {
+  const { request } = event;
   try {
-    const body = (await request.json()) as {
+    let body: {
       action?: string;
       chart?: OrgChartData["chart"];
       retiredMembers?: OrgChartData["retiredMembers"];
     };
+    try {
+      body = (await request.json()) as typeof body;
+    } catch (err) {
+      throw new AppError("Malformed JSON request body.", {
+        status: 400,
+        code: "INVALID_JSON",
+        cause: err,
+      });
+    }
 
     if (body.action === "save_org_chart") {
       if (body.chart && Array.isArray(body.retiredMembers)) {
@@ -31,12 +52,12 @@ export const POST: RequestHandler = async ({ request }) => {
           data: updatedData,
         });
       }
-      return json(
-        {
-          success: false,
-          message: "ข้อมูลไม่สมบูรณ์: จำเป็นต้องมี chart และ retiredMembers",
-        },
-        { status: 400 },
+      return jsonErrorResponse(
+        new AppError("ข้อมูลไม่สมบูรณ์: จำเป็นต้องมี chart และ retiredMembers", {
+          status: 400,
+          code: "INVALID_ORG_CHART_PAYLOAD",
+        }),
+        { event },
       );
     }
 
@@ -50,17 +71,20 @@ export const POST: RequestHandler = async ({ request }) => {
       });
     }
 
-    return json(
-      { success: false, message: "Invalid action specified." },
-      { status: 400 },
+    return jsonErrorResponse(
+      new AppError("Invalid action specified.", {
+        status: 400,
+        code: "INVALID_ACTION",
+      }),
+      { event },
     );
   } catch (err) {
-    return json(
-      {
-        success: false,
-        message: "Failed to process request: " + (err as Error).message,
-      },
-      { status: 500 },
-    );
+    return jsonErrorResponse(err, {
+      event,
+      status: 500,
+      code: "ORG_CHART_SAVE_FAILED",
+      message: "Failed to process organization chart request.",
+      context: "POST /api/org-chart",
+    });
   }
 };

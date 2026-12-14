@@ -2,6 +2,7 @@ import type { RequestHandler } from "./$types";
 import fs from "fs";
 import path from "path";
 import { getUploadedFilePath } from "$lib/server/dataStore";
+import { AppError, jsonErrorResponse } from "$lib/server/error";
 
 const MIME_TYPES: Record<string, string> = {
   ".webp": "image/webp",
@@ -12,15 +13,27 @@ const MIME_TYPES: Record<string, string> = {
   ".svg": "image/svg+xml",
 };
 
-export const GET: RequestHandler = async ({ params }) => {
-  const filename = params.filename;
+export const GET: RequestHandler = async (event) => {
+  const filename = event.params.filename;
   if (!filename) {
-    return new Response("Not Found", { status: 404 });
+    return jsonErrorResponse(
+      new AppError("Uploaded file not found.", {
+        status: 404,
+        code: "UPLOAD_NOT_FOUND",
+      }),
+      { event },
+    );
   }
 
   const filePath = getUploadedFilePath(filename);
   if (!filePath) {
-    return new Response("File Not Found", { status: 404 });
+    return jsonErrorResponse(
+      new AppError("Uploaded file not found.", {
+        status: 404,
+        code: "UPLOAD_NOT_FOUND",
+      }),
+      { event },
+    );
   }
 
   try {
@@ -34,7 +47,24 @@ export const GET: RequestHandler = async ({ params }) => {
         "Cache-Control": "public, max-age=31536000, immutable",
       },
     });
-  } catch {
-    return new Response("Error reading file", { status: 500 });
+  } catch (err) {
+    if ((err as NodeJS.ErrnoException)?.code === "ENOENT") {
+      return jsonErrorResponse(
+        new AppError("Uploaded file not found.", {
+          status: 404,
+          code: "UPLOAD_NOT_FOUND",
+          cause: err,
+        }),
+        { event },
+      );
+    }
+
+    return jsonErrorResponse(err, {
+      event,
+      status: 500,
+      code: "UPLOAD_READ_FAILED",
+      message: "Failed to read uploaded file.",
+      context: `GET /api/uploads/${filename}`,
+    });
   }
 };

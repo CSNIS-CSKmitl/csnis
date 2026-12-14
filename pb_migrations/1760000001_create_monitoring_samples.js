@@ -91,6 +91,11 @@ migrate(
     try {
       const collection = app.findCollectionByNameOrId("monitoring_samples");
       return app.delete(collection);
-    } catch (_) {}
+    } catch (err) {
+      console.warn(
+        "[pb_migrations] Unable to delete monitoring_samples collection:",
+        err,
+      );
+    }
   },
 );

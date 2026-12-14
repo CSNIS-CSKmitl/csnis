@@ -1,5 +1,5 @@
 <script lang="ts">
-  import StatusBadge from "$lib/components/topology/StatusBadge.svelte";
+  import { StatusBadge } from "$lib/components/topology";
   import type { NetworkDevice } from "$lib/monitoring/types";
 
   let { devices = [] }: { devices: NetworkDevice[] } = $props();

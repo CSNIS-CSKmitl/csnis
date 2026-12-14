@@ -77,8 +77,8 @@
 
 <style>
   header {
-    background: white;
-    border-bottom: 1px solid #e2e8f0;
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
     position: sticky;
     top: 0;
     z-index: 40;
@@ -107,12 +107,12 @@
     letter-spacing: -0.04em;
   }
   .brand-dot {
-    color: #1d4ed8;
+    color: var(--accent-ink);
   }
   .brand small {
     display: block;
     font-size: 0.7rem;
-    color: #64748b;
+    color: var(--muted-foreground);
     line-height: 1.5;
   }
   nav {
@@ -123,7 +123,7 @@
   nav a {
     font-size: 0.875rem;
     font-weight: 500;
-    color: #64748b;
+    color: var(--muted-foreground);
     padding-block: 31px;
     border-bottom: 2px solid transparent;
     transition: color 150ms ease, border-color 150ms ease;
@@ -131,10 +131,10 @@
   }
   nav a:hover,
   nav a[aria-current] {
-    color: #1d4ed8;
+    color: var(--accent-ink);
   }
   nav a[aria-current] {
-    border-bottom-color: #1d4ed8;
+    border-bottom-color: var(--accent-ink);
   }
   :global(.mobile-menu) {
     display: none;
@@ -145,7 +145,8 @@
     left: 20px;
     z-index: 100;
     padding: 12px;
-    background: white;
+    background: var(--card);
+    color: var(--card-foreground);
   }
   .skip-link:focus {
     top: 12px;
@@ -168,10 +169,10 @@
       top: 74px;
       left: 0;
       right: 0;
-      background: white;
+      background: var(--card);
       padding: 16px 24px;
-      border-bottom: 1px solid #e2e8f0;
-      box-shadow: 0 10px 25px -10px rgba(15, 23, 42, 0.12);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 10px 25px -10px color-mix(in oklch, var(--foreground) 12%, transparent);
     }
     nav.open {
       display: flex;
@@ -184,7 +185,7 @@
       border: 0;
     }
     nav a[aria-current] {
-      background: #eff6ff;
+      background: var(--accent-surface);
       border-radius: 8px;
     }
   }

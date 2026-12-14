@@ -44,7 +44,11 @@ async function getPocketBaseAdminToken(): Promise<string | null> {
     pbToken = data.token || "";
     pbTokenExpires = Date.now() + 4 * 60 * 1000;
     return pbToken || null;
-  } catch {
+  } catch (err) {
+    console.warn(
+      "[monitoring-store] Failed to authenticate with PocketBase:",
+      err instanceof Error ? err.message : err,
+    );
     return null;
   }
 }
@@ -100,8 +104,12 @@ async function persistSamplesToPocketBase(
         }),
       ),
     );
-  } catch {
+  } catch (err) {
     // Best-effort persistence when PocketBase is unreachable
+    console.warn(
+      "[monitoring-store] Failed to persist monitoring samples to PocketBase:",
+      err instanceof Error ? err.message : err,
+    );
   }
 }
 
@@ -163,8 +171,12 @@ export async function loadMonitoringSamples(
           );
         }
       }
-    } catch {
+    } catch (err) {
       // Fallback to in-memory rolling samples
+      console.warn(
+        "[monitoring-store] Failed to load monitoring samples from PocketBase:",
+        err instanceof Error ? err.message : err,
+      );
     }
   }
 

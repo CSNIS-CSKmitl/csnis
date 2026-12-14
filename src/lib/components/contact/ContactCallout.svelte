@@ -8,7 +8,7 @@
 
   <div>
 
-    <div class="eyebrow" style="color: #93c5fd">Contact CSNIS</div>
+    <div class="eyebrow" style="color: var(--accent-ink)">Contact CSNIS</div>
 
     <h2>Let’s keep your team connected.</h2>
 
@@ -19,7 +19,7 @@
     </p>
   </div>
 
-  <Button href="/contact/" class="h-12 bg-white px-5 text-slate-900 hover:bg-slate-100">
+  <Button href="/contact/" class="h-12 bg-card px-5 text-card-foreground hover:bg-muted">
     Contact the team
     <ArrowRight size={16} />
   </Button>

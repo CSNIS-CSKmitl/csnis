@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { createMockSnapshot, linkStatus } from "./mock";
 import { createPoller } from "./poller";
 import { createApiProvider } from "./api";
+import { extractErrorInfo, extractErrorMessage } from "../error";
 test("device and link status propagate consistently", () => {
   const snapshot = createMockSnapshot(0);
   assert.equal(
@@ -91,6 +92,50 @@ test("API adapter rejects malformed data and dangling links", async () => {
     globalThis.fetch = async () =>
       new Response(JSON.stringify(createMockSnapshot()));
     assert.equal((await createApiProvider().getSnapshot()).source, "api");
+  } finally {
+    globalThis.fetch = original;
+  }
+});
+
+test("extractErrorInfo and API adapter handle standardized and legacy error payloads", async () => {
+  const std = extractErrorInfo(
+    {
+      error: {
+        code: "TOPOLOGY_AUTH_REQUIRED",
+        message: "Topology authentication required.",
+        requestId: "req_1234",
+      },
+    },
+    "Fallback",
+  );
+  assert.deepEqual(std, {
+    code: "TOPOLOGY_AUTH_REQUIRED",
+    message: "Topology authentication required.",
+    requestId: "req_1234",
+  });
+  assert.equal(
+    extractErrorMessage({ message: "Legacy message" }, "Fallback"),
+    "Legacy message",
+  );
+  assert.equal(extractErrorMessage({ error: {} }, "Fallback"), "Fallback");
+
+  const original = globalThis.fetch;
+  try {
+    globalThis.fetch = async () =>
+      new Response(
+        JSON.stringify({
+          error: {
+            code: "TOPOLOGY_AUTH_REQUIRED",
+            message: "Topology authentication required.",
+            requestId: "req_abc",
+          },
+        }),
+        { status: 401, headers: { "content-type": "application/json" } },
+      );
+    await assert.rejects(
+      createApiProvider().getSnapshot(),
+      /Topology authentication required\. \(Ref: req_abc\)/,
+    );
   } finally {
     globalThis.fetch = original;
   }

@@ -3,10 +3,10 @@
   import { contact } from "$lib/data/contact";
 </script>
 
-<section class="overflow-hidden rounded-2xl border border-slate-200 bg-white">
+<section class="overflow-hidden rounded-2xl border border-border bg-card">
   <div class="grid md:grid-cols-[1fr_1.2fr]">
-    <div class="bg-slate-900 p-8 text-white md:p-12">
-      <div class="mb-7 grid size-14 place-items-center rounded-xl bg-slate-800">
+    <div class="bg-foreground p-8 text-background md:p-12">
+      <div class="mb-7 grid size-14 place-items-center rounded-xl bg-background/10">
         <Network size={28} />
       </div>
 
@@ -16,7 +16,7 @@
         Network Infrastructure
       </h2>
 
-      <p class="mt-5 text-slate-300">ทีมดูแลระบบเครือข่ายและโครงสร้างพื้นฐาน</p>
+      <p class="mt-5 text-background/75">ทีมดูแลระบบเครือข่ายและโครงสร้างพื้นฐาน</p>
     </div>
 
     <div class="flex flex-col justify-center p-8 md:p-12">

@@ -42,18 +42,18 @@
 	<div class="flex flex-wrap items-center justify-between gap-2 p-6">
 		<div>
 			<h2 class="text-lg">Devices & Connections Status</h2>
-			<p class="text-xs text-slate-500 mt-1">
+			<p class="text-xs text-muted-foreground mt-1">
 				ตารางสถานะอุปกรณ์ อัตราออนไลน์ (Uptime %) และการเชื่อมต่อสายสัญญาณ
 				{activeFilter !== 'all' ? `(กรองเฉพาะ: ${activeFilter.toUpperCase()})` : ''}
 			</p>
 		</div>
-		<span class="text-xs font-medium text-slate-600">
+		<span class="text-xs font-medium text-muted-foreground">
 			แสดง {filteredDevices.length}/{snapshot.devices.length} อุปกรณ์ · {filteredLinks.length}/{snapshot
 				.links.length} ลิงก์
 		</span>
 	</div>
 
-	<div class="table-scroll border-t border-slate-100">
+	<div class="table-scroll border-t border-border">
 		<table>
 			<caption class="sr-only">Network devices with uptime and latency statistics</caption>
 			<thead>
@@ -71,21 +71,21 @@
 					{@const devStat = stats.deviceStats[dev.id]}
 					{@const uptime = devStat ? devStat.uptimePct : dev.status === 'online' ? 100 : 0}
 					<tr
-						class="hover:bg-slate-50/80 cursor-pointer"
+						class="hover:bg-muted/60 cursor-pointer"
 						onclick={() => onSelectDevice?.(dev.id)}
 					>
-						<td class="font-medium text-slate-800">{dev.name}</td>
-						<td class="font-mono text-xs text-slate-600">{dev.address}</td>
+						<td class="font-medium text-foreground">{dev.name}</td>
+						<td class="font-mono text-xs text-muted-foreground">{dev.address}</td>
 						<td>{dev.latency} ms</td>
 						<td>{dev.utilization}%</td>
 						<td>
 							<span
 								class="inline-block rounded px-2 py-0.5 font-mono text-xs font-semibold {uptime >=
 								99
-									? 'bg-emerald-100 text-emerald-800'
+									? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
 									: uptime >= 90
-										? 'bg-amber-100 text-amber-800'
-										: 'bg-red-100 text-red-800'}"
+										? 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300'
+										: 'bg-red-100 text-red-800 dark:bg-red-950/60 dark:text-red-300'}"
 							>
 								{uptime}%
 							</span>
@@ -96,7 +96,7 @@
 					</tr>
 				{:else}
 					<tr>
-						<td colspan="6" class="text-center text-slate-500 py-8">
+						<td colspan="6" class="text-center text-muted-foreground py-8">
 							ไม่พบอุปกรณ์ที่ตรงกับตัวกรอง ({activeFilter})
 						</td>
 					</tr>
@@ -105,8 +105,8 @@
 		</table>
 	</div>
 
-	<div class="p-6 pt-5 border-t border-slate-200 bg-slate-50/40">
-		<h3 class="text-sm font-semibold text-slate-800">Network Links (Connections)</h3>
+	<div class="p-6 pt-5 border-t border-border bg-muted/40">
+		<h3 class="text-sm font-semibold text-foreground">Network Links (Connections)</h3>
 	</div>
 	<div class="table-scroll">
 		<table>
@@ -137,7 +137,7 @@
 					</tr>
 				{:else}
 					<tr>
-						<td colspan="4" class="text-center text-slate-500 py-6">
+						<td colspan="4" class="text-center text-muted-foreground py-6">
 							ไม่พบสายสัญญาณที่ตรงกับตัวกรอง
 						</td>
 					</tr>

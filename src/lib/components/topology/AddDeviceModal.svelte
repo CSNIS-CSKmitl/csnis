@@ -45,12 +45,12 @@
 </script>
 
 {#if open}
-  <div class="modal-backdrop" onclick={close} onkeydown={(e) => e.key === 'Escape' && close()} role="button" tabindex="-1" aria-label="Close modal backdrop">
+  <div class="modal-backdrop" data-no-press onclick={close} onkeydown={(e) => e.key === 'Escape' && close()} role="button" tabindex="-1" aria-label="Close modal backdrop">
     <div class="modal-card" onclick={(e) => e.stopPropagation()} onkeydown={(e) => e.stopPropagation()} role="dialog" aria-modal="true" tabindex="0">
 
       <div class="modal-header">
-        <div class="flex items-center gap-2 font-semibold text-slate-800 text-base">
-          <div class="rounded-full bg-blue-100 p-2 text-blue-700">
+        <div class="flex items-center gap-2 font-semibold text-card-foreground text-base">
+          <div class="rounded-full bg-accent p-2 text-accent-foreground">
             <HardDrive size={20} />
           </div>
           <span>เพิ่มอุปกรณ์เครือข่ายใหม่</span>
@@ -138,7 +138,7 @@
     position: fixed;
     inset: 0;
     z-index: 999;
-    background: rgba(15, 23, 42, 0.55);
+    background: color-mix(in oklch, var(--foreground) 55%, transparent);
     backdrop-filter: blur(4px);
     display: flex;
     align-items: center;
@@ -147,9 +147,11 @@
   }
 
   .modal-card {
-    background: #ffffff;
+    background: var(--card);
+    color: var(--card-foreground);
+    border: 1px solid var(--border);
     border-radius: 12px;
-    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 20px 25px -5px color-mix(in oklch, var(--foreground) 15%, transparent);
     width: 100%;
     max-width: 480px;
     overflow: hidden;
@@ -172,13 +174,13 @@
     align-items: center;
     justify-content: space-between;
     padding: 16px 20px;
-    border-bottom: 1px solid #e2e8f0;
+    border-bottom: 1px solid var(--border);
   }
 
   .close-btn {
     background: none;
     border: none;
-    color: #64748b;
+    color: var(--muted-foreground);
     cursor: pointer;
     padding: 4px;
     border-radius: 6px;
@@ -196,21 +198,23 @@
     display: block;
     font-size: 12px;
     font-weight: 500;
-    color: #334155;
+    color: var(--foreground);
     margin-bottom: 4px;
   }
 
   .input-field {
     width: 100%;
     padding: 9px 12px;
-    border: 1px solid #cbd5e1;
+    background: var(--background);
+    color: var(--foreground);
+    border: 1px solid var(--input);
     border-radius: 8px;
     font-size: 13px;
     outline: none;
   }
   .input-field:focus {
-    border-color: #2563eb;
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    border-color: var(--ring);
+    box-shadow: 0 0 0 3px color-mix(in oklch, var(--ring) 20%, transparent);
   }
 
   .modal-actions {
@@ -221,8 +225,8 @@
   }
 
   .btn-cancel {
-    background: #f1f5f9;
-    color: #475569;
+    background: var(--secondary);
+    color: var(--secondary-foreground);
     border: none;
     padding: 8px 16px;
     border-radius: 8px;
@@ -231,8 +235,8 @@
   }
 
   .btn-submit {
-    background: #2563eb;
-    color: #ffffff;
+    background: var(--primary);
+    color: var(--primary-foreground);
     border: none;
     padding: 8px 18px;
     border-radius: 8px;

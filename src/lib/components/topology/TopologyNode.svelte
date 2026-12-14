@@ -57,6 +57,7 @@
   class:selected
   class:editable={editMode}
   class:offline={device.status==='offline'}
+  data-no-press
   style:left={`${(device.x / mapWidth) * 100}%`}
   style:top={`${(device.y / mapHeight) * 100}%`}
   style:width={`${device.width || 158}px`}
@@ -73,6 +74,7 @@
     <!-- Cable Port Connector Handle -->
     <span
       class="connect-badge"
+      data-no-press
       onmousedown={handleConnectMouseDown}
       title="ลากเส้นจากจุดนี้ไปหาอุปกรณ์อื่นเพื่อเชื่อมสาย Link"
       role="button"
@@ -83,6 +85,7 @@
     <!-- Resize Node Handle -->
     <span
       class="resize-badge"
+      data-no-press
       onmousedown={handleResizeMouseDown}
       title="ลากเพื่อปรับขนาดย่อ/ขยายกล่องอุปกรณ์"
       role="button"
@@ -107,14 +110,14 @@
     width: 158px;
     min-height: 100px;
     padding: 12px 8px;
-    border: 1px solid #dbe4ee;
+    border: 1px solid var(--border);
     border-radius: 12px;
-    background: white;
+    background: var(--card);
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 7px;
-    color: #334155;
+    color: var(--card-foreground);
     user-select: none;
     transition: box-shadow 0.15s;
   }
@@ -123,14 +126,14 @@
   }
   .editable:active {
     cursor: grabbing;
-    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 10px 15px -3px color-mix(in oklch, var(--foreground) 12%, transparent);
   }
   .drag-badge {
     position: absolute;
     top: 6px;
     right: 6px;
-    background: #f1f5f9;
-    color: #64748b;
+    background: var(--muted);
+    color: var(--muted-foreground);
     padding: 3px;
     border-radius: 4px;
     display: flex;
@@ -141,8 +144,8 @@
     position: absolute;
     bottom: 6px;
     right: 6px;
-    background: #f1f5f9;
-    color: #64748b;
+    background: var(--muted);
+    color: var(--muted-foreground);
     padding: 3px;
     border-radius: 4px;
     display: flex;
@@ -152,27 +155,27 @@
     transition: background-color 0.15s, color 0.15s;
   }
   .resize-badge:hover {
-    background: #2563eb;
-    color: white;
+    background: var(--primary);
+    color: var(--primary-foreground);
   }
   .connect-badge {
     position: absolute;
     bottom: -10px;
     left: 50%;
     transform: translateX(-50%);
-    background: #2563eb;
-    color: white;
+    background: var(--primary);
+    color: var(--primary-foreground);
     padding: 4px;
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: crosshair;
-    box-shadow: 0 2px 5px rgba(37, 99, 235, 0.4);
+    box-shadow: 0 2px 5px color-mix(in oklch, var(--primary) 40%, transparent);
     transition: transform 0.15s, background-color 0.15s;
   }
   .connect-badge:hover {
-    background: #1d4ed8;
+    background: var(--accent-ink);
     transform: translateX(-50%) scale(1.25);
   }
   .node strong {
@@ -182,41 +185,41 @@
   }
   .node small {
     font-size: .7rem;
-    color: #15803d;
+    color: var(--success);
   }
   .node-icon {
     position: relative;
-    color: #1d4ed8;
+    color: var(--accent-ink);
   }
   .node-icon i {
     position: absolute;
     width: 7px;
     height: 7px;
-    background: #16a34a;
+    background: var(--success);
     border-radius: 50%;
     right: -6px;
     top: 0;
   }
   .core {
-    background: #1d4ed8;
-    color: white;
-    border-color: #1d4ed8;
+    background: var(--accent-ink);
+    color: var(--primary-foreground);
+    border-color: var(--accent-ink);
   }
   .core .node-icon,.core small {
-    color: white;
+    color: var(--primary-foreground);
   }
   .selected {
-    outline: 3px solid #93c5fd;
+    outline: 3px solid color-mix(in oklch, var(--ring) 45%, transparent);
     outline-offset: 4px;
   }
   .offline {
-    border-color: #ef4444;
+    border-color: var(--destructive);
   }
   .offline small {
-    color: #b91c1c;
+    color: var(--destructive);
   }
   .offline i {
-    background: #dc2626;
+    background: var(--destructive);
   }
 </style>
 

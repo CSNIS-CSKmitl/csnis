@@ -30,7 +30,7 @@
           <path
             d="M 24 0 L 0 0 0 24"
             fill="none"
-            stroke="#e8edf4"
+            stroke="var(--border)"
             stroke-width="1"
           />
         </pattern>
@@ -39,7 +39,7 @@
       <path
         d="M110 80 H250 V170 M390 80 H250 M110 260 H250 V170 M390 260 H250"
         fill="none"
-        stroke="#a9bce0"
+        stroke="color-mix(in oklch, var(--accent-ink) 45%, var(--border))"
         stroke-width="1.5"
       />
     </svg>
@@ -75,7 +75,7 @@
 <style>
   .network {
     overflow: hidden;
-    box-shadow: 0 12px 32px #0f172a06;
+    box-shadow: 0 12px 32px color-mix(in oklch, var(--foreground) 4%, transparent);
   }
   .heading {
     padding: 20px 24px;
@@ -94,12 +94,12 @@
   .sample {
     font-size: 0.625rem;
     letter-spacing: 0.1em;
-    color: #64748b;
+    color: var(--muted-foreground);
   }
   .diagram {
     height: 340px;
     position: relative;
-    border-block: 1px solid #edf1f6;
+    border-block: 1px solid var(--border);
   }
   svg {
     position: absolute;
@@ -116,10 +116,10 @@
     align-items: center;
     justify-content: center;
     gap: 8px;
-    border: 1px solid #dbe4f0;
-    background: white;
+    border: 1px solid var(--border);
+    background: var(--card);
     border-radius: 12px;
-    color: #475569;
+    color: var(--muted-foreground);
   }
   .node span {
     font-size: 0.7rem;
@@ -147,16 +147,16 @@
     left: 50%;
     width: 116px;
     height: 88px;
-    background: #1d4ed8;
-    border-color: #1d4ed8;
-    color: white;
+    background: var(--accent-ink);
+    border-color: var(--accent-ink);
+    color: var(--primary-foreground);
   }
   .network-bottom {
     display: flex;
     justify-content: space-between;
     padding: 17px 24px;
     font-size: 0.75rem;
-    color: #1d4ed8;
+    color: var(--accent-ink);
     font-weight: 600;
   }
   @media (max-width: 400px) {

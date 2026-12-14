@@ -73,29 +73,29 @@
     <button
       onclick={() => onToggleAdmin?.()}
       class="flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium transition-colors cursor-pointer {editMode
-        ? 'bg-amber-100 text-amber-900 border border-amber-300 hover:bg-amber-200'
-        : 'bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200'}"
+        ? 'bg-amber-100 text-amber-900 border border-amber-300 hover:bg-amber-200 dark:bg-amber-950/60 dark:text-amber-200 dark:border-amber-800'
+        : 'bg-muted text-foreground border border-border hover:bg-muted/80'}"
       title={editMode
         ? "Click to Lock (Read-Only Mode)"
         : "Click to Unlock Admin Edit Mode (PIN required)"}
     >
       {#if editMode}
-        <Unlock size={13} class="text-amber-600" />
+        <Unlock size={13} class="text-amber-600 dark:text-amber-400" />
         <span>Admin Edit Unlocked</span>
       {:else}
-        <Lock size={13} class="text-slate-500" />
+        <Lock size={13} class="text-muted-foreground" />
         <span>Read-Only Mode</span>
       {/if}
     </button>
 
     {#if hasUnsavedChanges}
       <span
-        class="inline-flex items-center gap-1 text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-300 px-2.5 py-0.5 rounded-full"
+        class="inline-flex items-center gap-1 text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-300 dark:bg-amber-950/50 dark:text-amber-200 dark:border-amber-800 px-2.5 py-0.5 rounded-full"
       >
         ● มีรายการแก้ไขที่ยังไม่ได้บันทึก
       </span>
     {:else}
-      <span class="text-xs text-slate-500">
+      <span class="text-xs text-muted-foreground">
         {autoRefresh ? "" : "Auto-refresh paused"}
       </span>
     {/if}
@@ -109,7 +109,7 @@
       {#if onOpenAddDevice}
         <Button
           variant="default"
-          class="h-9 gap-1.5 text-xs bg-blue-600 hover:bg-blue-700 text-white font-medium shadow-xs"
+          class="h-9 gap-1.5 text-xs bg-primary hover:bg-primary/90 text-primary-foreground font-medium shadow-xs"
           onclick={onOpenAddDevice}
         >
           <Plus size={15} />
@@ -120,11 +120,11 @@
       {#if onExportTopology}
         <Button
           variant="outline"
-          class="h-9 gap-1.5 text-xs text-slate-700 border-slate-300 hover:bg-slate-100"
+          class="h-9 gap-1.5 text-xs text-foreground border-border hover:bg-muted"
           onclick={onExportTopology}
           title="Export topology configuration to JSON file"
         >
-          <Download size={14} class="text-slate-600" />
+          <Download size={14} class="text-muted-foreground" />
           Export JSON
         </Button>
       {/if}
@@ -139,11 +139,11 @@
         />
         <Button
           variant="outline"
-          class="h-9 gap-1.5 text-xs text-slate-700 border-slate-300 hover:bg-slate-100"
+          class="h-9 gap-1.5 text-xs text-foreground border-border hover:bg-muted"
           onclick={() => fileInputEl?.click()}
           title="Import topology configuration from JSON file"
         >
-          <Upload size={14} class="text-slate-600" />
+          <Upload size={14} class="text-muted-foreground" />
           Import JSON
         </Button>
       {/if}
@@ -166,7 +166,7 @@
       {#if onResetLayout}
         <Button
           variant="outline"
-          class="h-9 gap-1.5 text-xs text-slate-600 border-slate-200 hover:bg-slate-100"
+          class="h-9 gap-1.5 text-xs text-muted-foreground border-border hover:bg-muted"
           onclick={() => onResetLayout?.()}
           title="Reset layout to default"
         >
@@ -176,14 +176,14 @@
       {/if}
     {/if}
 
-    <div class="flex items-center gap-2 ml-2 pl-2 border-l border-slate-200">
+    <div class="flex items-center gap-2 ml-2 pl-2 border-l border-border">
       <Switch
         id="auto-refresh"
         checked={autoRefresh}
         onCheckedChange={onToggle}
       />
       <label
-        class="text-xs text-slate-700 font-medium cursor-pointer"
+        class="text-xs text-foreground font-medium cursor-pointer"
         for="auto-refresh">Auto-refresh</label
       >
     </div>

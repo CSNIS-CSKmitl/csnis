@@ -19,17 +19,17 @@
 	</p>
 
 	{#if offlineHistory.length > 0}
-		<div class="mt-4 rounded-lg border border-red-100 bg-red-50/40 p-3">
-			<div class="flex items-center gap-1.5 text-xs font-semibold text-red-900">
-				<History size={14} class="text-red-600" />
+		<div class="mt-4 rounded-lg border border-red-200 bg-red-50/40 p-3 dark:border-red-900 dark:bg-red-950/30">
+			<div class="flex items-center gap-1.5 text-xs font-semibold text-red-900 dark:text-red-300">
+				<History size={14} class="text-destructive" />
 				<span>ประวัติ Offline ล่าสุด ({offlineHistory.length})</span>
 			</div>
 			<ul class="mt-2 space-y-2 text-xs">
 				{#each offlineHistory.slice(0, 4) as incident (incident.id)}
-					<li class="flex items-start justify-between gap-2 border-b border-red-100/70 pb-1.5 last:border-b-0 last:pb-0">
+					<li class="flex items-start justify-between gap-2 border-b border-red-200/70 dark:border-red-900/50 pb-1.5 last:border-b-0 last:pb-0">
 						<div>
-							<p class="font-medium text-slate-800">{incident.deviceName}</p>
-							<time datetime={incident.startedAt} class="text-[11px] text-slate-500 font-mono">
+							<p class="font-medium text-foreground">{incident.deviceName}</p>
+							<time datetime={incident.startedAt} class="text-[11px] text-muted-foreground font-mono">
 								{new Date(incident.startedAt).toLocaleString('th-TH', {
 									hour: '2-digit',
 									minute: '2-digit',
@@ -40,8 +40,8 @@
 						</div>
 						<span
 							class="shrink-0 rounded px-1.5 py-0.5 text-[11px] font-medium {incident.ongoing
-								? 'bg-red-100 text-red-800'
-								: 'bg-emerald-100 text-emerald-800'}"
+								? 'bg-red-100 text-red-800 dark:bg-red-950/70 dark:text-red-300'
+								: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300'}"
 						>
 							{incident.ongoing
 								? 'กำลังออฟไลน์'

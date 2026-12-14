@@ -25,10 +25,10 @@
   });
 </script>
 
-<span class="relative inline-block overflow-hidden bg-slate-100 {className}">
+<span class="relative inline-block overflow-hidden bg-muted {className}">
   {#if !loaded && !errored}
     <span
-      class="absolute inset-0 animate-pulse bg-slate-200"
+      class="absolute inset-0 animate-pulse bg-muted"
       aria-hidden="true"
     ></span>
   {/if}

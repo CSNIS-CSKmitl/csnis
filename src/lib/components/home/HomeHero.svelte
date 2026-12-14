@@ -1,7 +1,7 @@
 <script lang="ts">
   import { ArrowUpRight, ShieldCheck, Network, Activity } from "lucide-svelte";
   import { Button } from "$lib/components/ui/button";
-  import HomeNetwork from "$lib/components/HomeNetwork.svelte";
+  import HomeNetwork from "./HomeNetwork.svelte";
 </script>
 
 <section class="hero">
@@ -40,8 +40,8 @@
 
 <style>
   .hero {
-    background: #ffffff;
-    border-bottom: 1px solid #e2e8f0;
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
     padding: 56px 0 64px;
   }
   .hero-grid {
@@ -62,30 +62,30 @@
     align-self: flex-start;
     padding: 3px 8px;
     border-radius: 6px;
-    background: #f1f5f9;
-    border: 1px solid #e2e8f0;
+    background: var(--muted);
+    border: 1px solid var(--border);
     font-family: monospace;
     font-size: 11px;
-    color: #475569;
+    color: var(--muted-foreground);
   }
   .status-dot {
     width: 6px;
     height: 6px;
     border-radius: 9999px;
-    background: #16a34a;
+    background: var(--success);
   }
   .hero-title {
     font-size: 2.25rem;
     font-weight: 600;
     line-height: 1.2;
     letter-spacing: -0.025em;
-    color: #0f172a;
+    color: var(--foreground);
     margin: 0;
   }
   .hero-desc {
     font-size: 0.875rem;
     line-height: 1.65;
-    color: #475569;
+    color: var(--muted-foreground);
     margin: 0;
     max-width: 520px;
   }

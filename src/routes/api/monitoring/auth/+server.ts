@@ -4,14 +4,18 @@ import {
   setTopologySession,
   verifyTopologyPin,
 } from "$lib/server/topology-auth";
+import { AppError, jsonErrorResponse } from "$lib/server/error";
 
 export const POST: RequestHandler = async (event) => {
   try {
     const body = (await event.request.json()) as { pin?: string };
     if (!body || typeof body.pin !== "string") {
-      return json(
-        { success: false, message: "PIN is required." },
-        { status: 400 },
+      return jsonErrorResponse(
+        new AppError("PIN is required.", {
+          status: 400,
+          code: "PIN_REQUIRED",
+        }),
+        { event },
       );
     }
 
@@ -19,15 +23,26 @@ export const POST: RequestHandler = async (event) => {
       setTopologySession(event);
       return json({ success: true, message: "Authenticated successfully." });
     } else {
-      return json(
-        { success: false, message: "Invalid Admin PIN." },
-        { status: 401 },
+      return jsonErrorResponse(
+        new AppError("Invalid Admin PIN.", {
+          status: 401,
+          code: "INVALID_PIN",
+        }),
+        { event },
       );
     }
-  } catch {
-    return json(
-      { success: false, message: "Malformed authentication request." },
-      { status: 400 },
+  } catch (err) {
+    console.warn(
+      "[monitoring/auth] Malformed authentication request:",
+      err instanceof Error ? err.message : err,
+    );
+    return jsonErrorResponse(
+      new AppError("Malformed authentication request.", {
+        status: 400,
+        code: "INVALID_AUTH_REQUEST",
+        cause: err,
+      }),
+      { event },
     );
   }
 };

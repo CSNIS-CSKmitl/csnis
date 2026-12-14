@@ -1,5 +1,6 @@
 <script lang="ts">
   import { Lock, Unlock, X, KeyRound, AlertCircle } from 'lucide-svelte';
+  import { extractErrorMessage } from '$lib/error';
 
   let { open = $bindable(false), onsuccess }: { open: boolean; onsuccess: () => void } = $props();
 
@@ -24,14 +25,14 @@
         body: JSON.stringify({ pin: pin.trim() })
       });
 
-      const data = await res.json();
+      const data = await res.json().catch(() => null);
 
-      if (res.ok && data.success) {
+      if (res.ok && data?.success) {
         onsuccess();
         open = false;
         pin = '';
       } else {
-        error = data.message || 'Admin PIN ไม่ถูกต้อง';
+        error = extractErrorMessage(data, 'Admin PIN ไม่ถูกต้อง');
       }
     } catch {
       error = 'ไม่สามารถเชื่อมต่อกับเซิร์ฟเวอร์เพื่อตรวจสอบ PIN ได้';
@@ -48,12 +49,12 @@
 </script>
 
 {#if open}
-  <div class="modal-backdrop" onclick={close} onkeydown={(e) => e.key === 'Escape' && close()} role="button" tabindex="-1" aria-label="Close modal background">
+  <div class="modal-backdrop" data-no-press onclick={close} onkeydown={(e) => e.key === 'Escape' && close()} role="button" tabindex="-1" aria-label="Close modal background">
     <div class="modal-card" onclick={(e) => e.stopPropagation()} onkeydown={(e) => e.stopPropagation()} role="dialog" aria-modal="true" tabindex="0">
 
       <div class="modal-header">
-        <div class="flex items-center gap-2 font-semibold text-slate-800 text-base">
-          <div class="rounded-full bg-blue-100 p-2 text-blue-700">
+        <div class="flex items-center gap-2 font-semibold text-card-foreground text-base">
+          <div class="rounded-full bg-accent p-2 text-accent-foreground">
             <KeyRound size={20} />
           </div>
           <span>ปลดล็อก Admin Edit Mode</span>
@@ -64,7 +65,7 @@
       </div>
 
       <form onsubmit={handleAuthenticate} class="modal-body">
-        <p class="text-xs text-slate-600 mb-4">
+        <p class="text-xs text-muted-foreground mb-4">
           กรอก Admin PIN เพื่อปลดล็อกโหมดแก้ไขแผนผังเครือข่าย (ลากวาง Node, เพิ่ม/แก้ไข IP อุปกรณ์)
         </p>
 
@@ -76,7 +77,7 @@
         {/if}
 
         <div class="form-group">
-          <label for="admin-pin-input" class="text-xs font-medium text-slate-700 mb-1 block">Admin PIN</label>
+          <label for="admin-pin-input" class="text-xs font-medium text-foreground mb-1 block">Admin PIN</label>
           <input
             id="admin-pin-input"
             type="password"
@@ -109,7 +110,7 @@
     position: fixed;
     inset: 0;
     z-index: 999;
-    background: rgba(15, 23, 42, 0.55);
+    background: color-mix(in oklch, var(--foreground) 55%, transparent);
     backdrop-filter: blur(4px);
     display: flex;
     align-items: center;
@@ -118,9 +119,11 @@
   }
 
   .modal-card {
-    background: #ffffff;
+    background: var(--card);
+    color: var(--card-foreground);
+    border: 1px solid var(--border);
     border-radius: 12px;
-    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 20px 25px -5px color-mix(in oklch, var(--foreground) 15%, transparent);
     width: 100%;
     max-width: 420px;
     overflow: hidden;
@@ -143,13 +146,13 @@
     align-items: center;
     justify-content: space-between;
     padding: 16px 20px;
-    border-bottom: 1px solid #e2e8f0;
+    border-bottom: 1px solid var(--border);
   }
 
   .close-btn {
     background: none;
     border: none;
-    color: #64748b;
+    color: var(--muted-foreground);
     cursor: pointer;
     padding: 4px;
     border-radius: 6px;
@@ -159,8 +162,8 @@
     transition: background 0.15s;
   }
   .close-btn:hover {
-    background: #f1f5f9;
-    color: #1e293b;
+    background: var(--muted);
+    color: var(--foreground);
   }
 
   .modal-body {
@@ -171,9 +174,9 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    background: #fef2f2;
-    border: 1px solid #fecaca;
-    color: #991b1b;
+    background: color-mix(in oklch, var(--destructive) 10%, transparent);
+    border: 1px solid color-mix(in oklch, var(--destructive) 30%, transparent);
+    color: var(--destructive);
     padding: 10px 14px;
     border-radius: 8px;
     font-size: 13px;
@@ -187,15 +190,17 @@
   .input-field {
     width: 100%;
     padding: 10px 14px;
-    border: 1px solid #cbd5e1;
+    background: var(--background);
+    color: var(--foreground);
+    border: 1px solid var(--input);
     border-radius: 8px;
     font-size: 14px;
     outline: none;
     transition: border-color 0.15s, box-shadow 0.15s;
   }
   .input-field:focus {
-    border-color: #2563eb;
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    border-color: var(--ring);
+    box-shadow: 0 0 0 3px color-mix(in oklch, var(--ring) 20%, transparent);
   }
 
   .modal-actions {
@@ -205,8 +210,8 @@
   }
 
   .btn-cancel {
-    background: #f1f5f9;
-    color: #475569;
+    background: var(--secondary);
+    color: var(--secondary-foreground);
     border: none;
     padding: 9px 16px;
     border-radius: 8px;
@@ -216,12 +221,12 @@
     transition: background 0.15s;
   }
   .btn-cancel:hover {
-    background: #e2e8f0;
+    background: var(--muted);
   }
 
   .btn-submit {
-    background: #2563eb;
-    color: #ffffff;
+    background: var(--primary);
+    color: var(--primary-foreground);
     border: none;
     padding: 9px 18px;
     border-radius: 8px;
@@ -234,7 +239,7 @@
     transition: background 0.15s;
   }
   .btn-submit:hover {
-    background: #1d4ed8;
+    background: var(--accent-ink);
   }
   .btn-submit:disabled {
     opacity: 0.7;

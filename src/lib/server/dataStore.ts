@@ -196,6 +196,10 @@ export function saveUploadedFile(filename: string, buffer: Buffer): string {
     fs.writeFileSync(path.join(staticUploads, safeName), buffer);
   } catch (e) {
     // non-critical mirroring
+    console.warn(
+      "[CSNIS] Non-critical static upload mirror failed:",
+      e instanceof Error ? e.message : e,
+    );
   }
 
   return `/api/uploads/${safeName}`;

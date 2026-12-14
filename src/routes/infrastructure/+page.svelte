@@ -1,9 +1,8 @@
 <script lang="ts">
   import { onMount } from "svelte";
   import { ArrowUpRight, Network } from "lucide-svelte";
-  import PageHeader from "$lib/components/PageHeader.svelte";
-  import NetworkInventory from "$lib/components/infrastructure/NetworkInventory.svelte";
-  import ArchitectureOverview from "$lib/components/infrastructure/ArchitectureOverview.svelte";
+  import { PageHeader } from "$lib/components/layout";
+  import { ArchitectureOverview, NetworkInventory } from "$lib/components/infrastructure";
   import { Button } from "$lib/components/ui/button";
   import { initialDevices } from "$lib/monitoring/mock";
   import { createApiProvider } from "$lib/monitoring/api";

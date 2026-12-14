@@ -66,7 +66,10 @@ export async function writeServiceAudit(
           action: event.request.method === "GET" ? "page_view" : "request",
           status_code: statusCode,
           user_agent: event.request.headers.get("user-agent") || undefined,
-          request_id: event.request.headers.get("x-request-id") || undefined,
+          request_id:
+            event.locals.requestId ||
+            event.request.headers.get("x-request-id") ||
+            undefined,
           metadata: {
             ip_version: clientIp ? (clientIp.includes(":") ? 6 : 4) : null,
           },

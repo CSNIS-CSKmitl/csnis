@@ -78,12 +78,12 @@
 			<span
 				class="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-semibold {snapshot.source ===
 					'api' && autoRefresh
-					? 'border-emerald-200 bg-emerald-50 text-emerald-700'
-					: 'border-blue-200 bg-blue-50 text-blue-700'}"
+					? 'border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-900 dark:bg-emerald-950/50 dark:text-emerald-300'
+					: 'border-border bg-accent text-accent-foreground'}"
 			>
 				<Radio
 					size={13}
-					class={autoRefresh ? ' text-emerald-600' : 'text-blue-600'}
+					class={autoRefresh ? ' text-emerald-600 dark:text-emerald-400' : 'text-primary'}
 				/>
 				{#if snapshot.source === 'api'}
 					{autoRefresh ? 'Realtime Polling' : 'API Snapshot'}
@@ -92,10 +92,10 @@
 				{/if}
 			</span>
 
-			<span class="inline-flex items-center gap-1.5 text-xs text-slate-600">
-				<Clock size={13} class="text-slate-400" />
+			<span class="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
+				<Clock size={13} class="text-muted-foreground" />
 				<span>อัปเดตล่าสุด:</span>
-				<time datetime={snapshot.timestamp} class="font-mono font-semibold text-slate-800">
+				<time datetime={snapshot.timestamp} class="font-mono font-semibold text-foreground">
 					{formattedUpdated}
 				</time>
 			</span>
@@ -105,9 +105,9 @@
 					type="button"
 					onclick={onRefresh}
 					disabled={busy}
-					class="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-50"
+					class="inline-flex items-center gap-1 rounded-md border border-border bg-card px-2.5 py-1 text-xs font-medium text-foreground hover:bg-muted disabled:opacity-50"
 				>
-					<RefreshCw size={12} class={busy ? 'animate-spin text-blue-600' : ''} />
+					<RefreshCw size={12} class={busy ? 'animate-spin text-primary' : ''} />
 					<span>{busy ? 'กำลังรีเฟรช…' : 'รีเฟรช'}</span>
 				</button>
 			{/if}
@@ -119,7 +119,7 @@
 			role="group"
 			aria-label="เลือกช่วงเวลาสถิติ (Time range)"
 		>
-			<span class="mr-1 text-xs font-medium text-slate-500">ช่วงเวลา:</span>
+			<span class="mr-1 text-xs font-medium text-muted-foreground">ช่วงเวลา:</span>
 			{#each TIME_RANGE_OPTIONS as option (option.value)}
 				<button
 					type="button"
@@ -127,8 +127,8 @@
 					onclick={() => onRangeChange?.(option.value)}
 					class="rounded-md px-2.5 py-1 text-xs font-medium transition-colors {timeRange ===
 					option.value
-						? 'bg-blue-600 text-white shadow-xs'
-						: 'border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100'}"
+						? 'bg-primary text-primary-foreground shadow-xs'
+						: 'border border-border bg-muted text-muted-foreground hover:bg-muted/80 hover:text-foreground'}"
 				>
 					{option.label}
 				</button>
@@ -181,9 +181,9 @@
 		>
 			<div class="flex items-center justify-between">
 				<small class="font-medium">Offline (ออฟไลน์)</small>
-				<XCircle size={16} class={stats.offlineDevices > 0 ? 'text-red-600' : 'text-slate-400'} />
+				<XCircle size={16} class={stats.offlineDevices > 0 ? 'text-destructive' : 'text-muted-foreground'} />
 			</div>
-			<strong class:text-red-600={stats.offlineDevices > 0}>
+			<strong class:text-destructive={stats.offlineDevices > 0}>
 				{String(stats.offlineDevices).padStart(2, '0')}
 			</strong>
 			<p>ไม่ตอบสนอง · ประวัติหลุด {stats.offlineHistory.length} ครั้ง</p>
@@ -202,10 +202,10 @@
 				<small class="font-medium">Degraded / High Load</small>
 				<AlertTriangle
 					size={16}
-					class={stats.degradedDevices > 0 ? 'text-amber-600' : 'text-slate-400'}
+					class={stats.degradedDevices > 0 ? 'text-amber-600 dark:text-amber-400' : 'text-muted-foreground'}
 				/>
 			</div>
-			<strong class:text-amber-600={stats.degradedDevices > 0}>
+			<strong class:text-amber-600={stats.degradedDevices > 0} class:dark:text-amber-400={stats.degradedDevices > 0}>
 				{String(stats.degradedDevices).padStart(2, '0')}
 			</strong>
 			<p>Latency เฉลี่ย {stats.avgLatencyMs} ms · โหลด {stats.avgUtilization}%</p>
@@ -214,17 +214,17 @@
 
 	{#if activeFilter !== 'all'}
 		<div
-			class="flex items-center justify-between rounded-lg border border-blue-200 bg-blue-50/80 px-4 py-2 text-xs text-blue-900"
+			class="flex items-center justify-between rounded-lg border border-border bg-accent px-4 py-2 text-xs text-accent-foreground"
 		>
 			<span class="flex items-center gap-1.5 font-medium">
-				<Filter size={13} class="text-blue-700" />
+				<Filter size={13} class="text-primary" />
 				กำลังกรองเฉพาะอุปกรณ์สถานะ:
 				<strong class="uppercase">{activeFilter}</strong>
 			</span>
 			<button
 				type="button"
 				onclick={() => onFilterChange?.('all')}
-				class="font-semibold text-blue-700 underline hover:text-blue-900"
+				class="font-semibold text-accent-foreground underline hover:opacity-80"
 			>
 				ล้างตัวกรอง (แสดงทั้งหมด)
 			</button>
@@ -235,26 +235,24 @@
 	<div class="grid grid-cols-1 gap-4 lg:grid-cols-12">
 		<!-- Trend Chart Panel -->
 		<div class="panel p-5 lg:col-span-7">
-			<div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+			<div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-border">
 				<div>
-					<h3 class="text-sm font-semibold text-slate-800 flex items-center gap-1.5">
-						<TrendingUp size={15} class="text-blue-600" />
+					<h3 class="text-sm font-semibold text-card-foreground flex items-center gap-1.5">
+						<TrendingUp size={15} class="text-primary" />
 						แนวโน้มความเสถียรและเวลาตอบสนอง (Uptime & Latency Trend)
 					</h3>
-					<p class="text-xs text-slate-500 mt-0.5">
+					<p class="text-xs text-muted-foreground mt-0.5">
 						คำนวณจาก {stats.totalSamples} ตัวอย่างข้อมูล · ลิงก์ทำงานปกติ {stats.onlineLinks}/{stats.onlineLinks +
 							stats.offlineLinks} เส้น
 					</p>
 				</div>
-				<div class="flex items-center gap-3 text-[11px] font-medium text-slate-600">
+				<div class="flex items-center gap-3 text-[11px] font-medium text-muted-foreground">
 					<span class="inline-flex items-center gap-1">
 						<span class="inline-block h-2.5 w-2.5 rounded-xs bg-emerald-500"></span>
 						Uptime %
 					</span>
-					<span class="inline-flex items-center gap-1">
-						<span class="inline-block h-2.5 w-2.5 rounded-xs bg-blue-600"></span>
-						Latency (ms)
-					</span>
+					<span class="inline-block h-2.5 w-2.5 rounded-xs bg-primary"></span>
+					<span>Latency (ms)</span>
 				</div>
 			</div>
 
@@ -283,11 +281,11 @@
 										style:height={`${Math.max(8, Math.round(point.onlinePct))}%`}
 									></div>
 									<div
-										class="w-1/2 rounded-t bg-blue-600/85 transition-colors"
+										class="w-1/2 rounded-t bg-primary/85 transition-colors"
 										style:height={`${latencyHeightPct}%`}
 									></div>
 								</div>
-								<span class="text-[10px] text-slate-500 font-mono truncate max-w-full">
+								<span class="text-[10px] text-muted-foreground font-mono truncate max-w-full">
 									{point.label}
 								</span>
 							</div>
@@ -295,7 +293,7 @@
 					</div>
 				</div>
 			{:else}
-				<p class="py-10 text-center text-xs text-slate-500">
+				<p class="py-10 text-center text-xs text-muted-foreground">
 					ยังไม่มีข้อมูลแนวโน้มสำหรับช่วงเวลานี้
 				</p>
 			{/if}
@@ -303,15 +301,15 @@
 
 		<!-- Per-Device Uptime % Summary -->
 		<div class="panel p-5 lg:col-span-5">
-			<div class="flex items-center justify-between pb-3 border-b border-slate-100">
+			<div class="flex items-center justify-between pb-3 border-b border-border">
 				<div>
-					<h3 class="text-sm font-semibold text-slate-800 flex items-center gap-1.5">
-						<Activity size={15} class="text-emerald-600" />
+					<h3 class="text-sm font-semibold text-card-foreground flex items-center gap-1.5">
+						<Activity size={15} class="text-success" />
 						อัตราออนไลน์รายอุปกรณ์ (Per-Device Uptime)
 					</h3>
-					<p class="text-xs text-slate-500 mt-0.5">คลิกชื่ออุปกรณ์เพื่อดูรายละเอียดเชิงลึก</p>
+					<p class="text-xs text-muted-foreground mt-0.5">คลิกชื่ออุปกรณ์เพื่อดูรายละเอียดเชิงลึก</p>
 				</div>
-				<span class="text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">
+				<span class="text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 dark:text-emerald-300 dark:bg-emerald-950/50 dark:border-emerald-900 px-2 py-0.5 rounded-full">
 					เฉลี่ย {stats.overallUptimePct}%
 				</span>
 			</div>
@@ -323,11 +321,11 @@
 					<button
 						type="button"
 						onclick={() => onSelectDevice?.(dev.id)}
-						class="w-full flex items-center justify-between gap-2 rounded-lg border border-slate-100 bg-slate-50/70 px-3 py-1.5 text-left text-xs hover:border-blue-200 hover:bg-blue-50/40 transition-colors"
+						class="w-full flex items-center justify-between gap-2 rounded-lg border border-border bg-muted/60 px-3 py-1.5 text-left text-xs hover:border-ring hover:bg-accent/50 transition-colors"
 					>
 						<div class="min-w-0 flex-1">
-							<div class="font-medium text-slate-800 truncate">{dev.name}</div>
-							<div class="text-[11px] text-slate-500 font-mono">
+							<div class="font-medium text-foreground truncate">{dev.name}</div>
+							<div class="text-[11px] text-muted-foreground font-mono">
 								{dev.latency} ms · Load {dev.utilization}%
 							</div>
 						</div>
@@ -335,10 +333,10 @@
 							<span
 								class="inline-block rounded px-1.5 py-0.5 font-mono text-[11px] font-semibold {uptime >=
 								99
-									? 'bg-emerald-100 text-emerald-800'
+									? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
 									: uptime >= 90
-										? 'bg-amber-100 text-amber-800'
-										: 'bg-red-100 text-red-800'}"
+										? 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300'
+										: 'bg-red-100 text-red-800 dark:bg-red-950/60 dark:text-red-300'}"
 							>
 								{uptime}%
 							</span>

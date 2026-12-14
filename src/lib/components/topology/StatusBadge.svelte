@@ -14,9 +14,9 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    color: #15803d;
-    background: #f0fdf4;
-    border: 1px solid #dcfce7;
+    color: var(--success);
+    background: color-mix(in oklch, var(--success) 12%, transparent);
+    border: 1px solid color-mix(in oklch, var(--success) 28%, transparent);
     padding: 3px 9px;
     border-radius: 6px;
     font-size: .75rem;
@@ -30,8 +30,8 @@
     border-radius: 50%;
   }
   .offline {
-    color: #b91c1c;
-    background: #fef2f2;
-    border-color: #fee2e2;
+    color: var(--destructive);
+    background: color-mix(in oklch, var(--destructive) 12%, transparent);
+    border-color: color-mix(in oklch, var(--destructive) 28%, transparent);
   }
 </style>

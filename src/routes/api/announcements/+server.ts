@@ -1,4 +1,5 @@
 import { json } from "@sveltejs/kit";
+import type { RequestHandler } from "./$types";
 import { createHash } from "node:crypto";
 import { env } from "$env/dynamic/private";
 const url =
@@ -6,7 +7,7 @@ const url =
   env.POCKETBASE_URL ??
   env.PUBLIC_POCKETBASE_URL ??
   "http://192.168.15.14:8080";
-export async function GET() {
+export const GET: RequestHandler = async ({ locals }) => {
   try {
     const r = await fetch(
       `${url}/api/collections/announcements/records?filter=status%3D%22published%22&sort=-updated&perPage=100`,
@@ -19,11 +20,19 @@ export async function GET() {
         a.targets.includes("csnis"),
     );
     return json({ items, configured: r.ok });
-  } catch {
+  } catch (err) {
+    console.warn(
+      `[announcements] Failed to fetch announcements (requestId=${locals.requestId ?? "unknown"}):`,
+      err instanceof Error ? err.message : err,
+    );
     return json({ items: [], configured: false });
   }
-}
-export async function POST({ request, getClientAddress }) {
+};
+export const POST: RequestHandler = async ({
+  request,
+  getClientAddress,
+  locals,
+}) => {
   try {
     const p = await request.json();
     const id = String(p.announcement || p.id || "").trim();
@@ -45,7 +54,11 @@ export async function POST({ request, getClientAddress }) {
       }),
     });
     return json({ ok: true, recorded: r.ok });
-  } catch {
+  } catch (err) {
+    console.warn(
+      `[announcements] Failed to record announcement read (requestId=${locals.requestId ?? "unknown"}):`,
+      err instanceof Error ? err.message : err,
+    );
     return json({ ok: true, recorded: false });
   }
-}
+};
