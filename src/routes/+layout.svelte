@@ -6,8 +6,11 @@
   import { CheckCircle2, AlertCircle, Info, X } from 'lucide-svelte';
   import { AnnouncementCenter, SiteFooter, SiteHeader } from '#lib/components/layout';
   import { toasts, toast } from '#lib/toast';
+  import { initGlobalUiFeedback } from '#lib/ui-feedback';
   import { LegalConsent } from '#lib/components/legal';
   let { children } = $props();
+
+  $effect(() => initGlobalUiFeedback((msg) => toast.error(msg)));
 
   onNavigate((navigation) => {
     if (!document.startViewTransition) return;
