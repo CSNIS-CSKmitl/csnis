@@ -1,7 +1,7 @@
 import { json } from "@sveltejs/kit";
 import type { RequestHandler } from "./$types";
 import { createHash } from "node:crypto";
-import { env } from "$env/dynamic/private";
+import { env } from "node:process";
 const url =
   env.PRIVATE_POCKETBASE_URL ??
   env.POCKETBASE_URL ??

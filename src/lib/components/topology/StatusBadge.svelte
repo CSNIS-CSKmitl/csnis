@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { DeviceStatus } from '$lib/monitoring/types';
+  import type { DeviceStatus } from '#lib/monitoring/types';
   let { status }: {
       status: DeviceStatus;
   } = $props();

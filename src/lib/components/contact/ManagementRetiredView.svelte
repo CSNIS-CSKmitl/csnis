@@ -8,8 +8,8 @@
     Sparkles,
     Trash2,
   } from "lucide-svelte";
-  import type { OrgNode } from "$lib/data/orgChart";
-  import { AvatarImage } from "$lib/components/ui";
+  import type { OrgNode } from "#lib/data/orgChart";
+  import { AvatarImage } from "#lib/components/ui";
 
   let {
     retiredMembers,

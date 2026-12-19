@@ -4,8 +4,8 @@ import {
   snapshotToSamples,
   type MonitoringSample,
   type StatsTimeRange,
-} from "$lib/monitoring-stats";
-import type { NetworkDevice } from "$lib/monitoring/types";
+} from "#lib/monitoring-stats";
+import type { NetworkDevice } from "#lib/monitoring/types";
 
 const MAX_IN_MEMORY_SAMPLES = 2500;
 const MIN_PERSIST_INTERVAL_MS = 15_000;

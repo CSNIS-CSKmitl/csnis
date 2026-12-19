@@ -4,9 +4,9 @@
   import { onNavigate } from '$app/navigation';
   import { fly } from 'svelte/transition';
   import { CheckCircle2, AlertCircle, Info, X } from 'lucide-svelte';
-  import { AnnouncementCenter, SiteFooter, SiteHeader } from '$lib/components/layout';
-  import { toasts, toast } from '$lib/toast';
-  import { LegalConsent } from '$lib/components/legal';
+  import { AnnouncementCenter, SiteFooter, SiteHeader } from '#lib/components/layout';
+  import { toasts, toast } from '#lib/toast';
+  import { LegalConsent } from '#lib/components/legal';
   let { children } = $props();
 
   onNavigate((navigation) => {

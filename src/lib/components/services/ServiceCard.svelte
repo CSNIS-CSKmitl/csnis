@@ -11,8 +11,8 @@
     X,
     Copy,
   } from "lucide-svelte";
-  import type { Service } from "$lib/data/services";
-  import { toast } from "$lib/toast";
+  import type { Service } from "#lib/data/services";
+  import { toast } from "#lib/toast";
 
   let {
     service,

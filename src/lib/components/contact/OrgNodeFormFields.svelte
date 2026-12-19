@@ -1,6 +1,6 @@
 <script lang="ts">
   import { Award } from "lucide-svelte";
-  import type { OrgNode } from "$lib/data/orgChart";
+  import type { OrgNode } from "#lib/data/orgChart";
 
   let {
     node = null,

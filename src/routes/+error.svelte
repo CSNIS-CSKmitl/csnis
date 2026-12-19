@@ -1,18 +1,18 @@
 <script lang="ts">
-  import { page } from "$app/stores";
+  import { page } from "$app/state";
   import { AlertTriangle, ArrowLeft, Home, RefreshCw } from "lucide-svelte";
 
-  const statusCode = $derived($page.status || 500);
+  const statusCode = $derived(page.status || 500);
   const errorCode = $derived(
-    $page.error?.code || (statusCode === 404 ? "NOT_FOUND" : "INTERNAL_ERROR"),
+    page.error?.code || (statusCode === 404 ? "NOT_FOUND" : "INTERNAL_ERROR"),
   );
   const errorMessage = $derived(
-    $page.error?.message ||
+    page.error?.message ||
       (statusCode === 404
         ? "ไม่พบหน้าที่คุณต้องการ หรือหน้าอาจถูกย้ายแล้ว"
         : "เกิดข้อผิดพลาดที่ไม่คาดคิดในการประมวลผลคำขอ"),
   );
-  const requestId = $derived($page.error?.requestId);
+  const requestId = $derived(page.error?.requestId);
 
   function goBack() {
     if (typeof window !== "undefined") {

@@ -1,6 +1,6 @@
 <script lang="ts">
   import { ArrowRight } from 'lucide-svelte';
-  import { ServiceGrid } from '$lib/components/services';
+  import { ServiceGrid } from '#lib/components/services';
 </script>
 
 <section class="section border-y border-border">

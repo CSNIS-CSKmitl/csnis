@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { PageHeader } from "$lib/components/layout";
-  import { ContactLocation, ManagementTree } from "$lib/components/contact";
+  import { PageHeader } from "#lib/components/layout";
+  import { ContactLocation, ManagementTree } from "#lib/components/contact";
 </script>
 
 <svelte:head>

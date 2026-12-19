@@ -1,8 +1,8 @@
 <script lang="ts">
   import { Camera, Link, Trash2, Upload } from "lucide-svelte";
-  import { toast } from "$lib/toast";
-  import { extractErrorMessage } from "$lib/error";
-  import { AvatarImage } from "$lib/components/ui";
+  import { toast } from "#lib/toast";
+  import { extractErrorMessage } from "#lib/error";
+  import { AvatarImage } from "#lib/components/ui";
 
   let {
     avatar = $bindable<string | undefined>(undefined),

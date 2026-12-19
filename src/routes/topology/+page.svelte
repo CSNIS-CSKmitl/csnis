@@ -1,7 +1,7 @@
 ﻿<script lang="ts">
   import { onMount } from "svelte";
   import { page } from "$app/state";
-  import { PageHeader } from "$lib/components/layout";
+  import { PageHeader } from "#lib/components/layout";
   import {
     AddDeviceModal,
     AdminPinModal,
@@ -22,20 +22,20 @@
     resetTopologyOnServer,
     saveTopologyToLocalStorage,
     saveTopologyToServer,
-  } from "$lib/components/topology";
-  import { createMockProvider } from "$lib/monitoring/mock";
-  import { createApiProvider } from "$lib/monitoring/api";
-  import { createPoller } from "$lib/monitoring/poller";
-  import { toast } from "$lib/toast";
+  } from "#lib/components/topology";
+  import { createMockProvider } from "#lib/monitoring/mock";
+  import { createApiProvider } from "#lib/monitoring/api";
+  import { createPoller } from "#lib/monitoring/poller";
+  import { toast } from "#lib/toast";
   import {
     computeMonitoringStats,
     type DeviceFilter,
     type StatsTimeRange,
-  } from "$lib/monitoring-stats";
+  } from "#lib/monitoring-stats";
   import type {
     NetworkSnapshot,
     NetworkDevice,
-  } from "$lib/monitoring/types";
+  } from "#lib/monitoring/types";
 
   let snapshot = $state<NetworkSnapshot | null>(null);
   let selected = $state("opnsense");

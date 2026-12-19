@@ -1,7 +1,7 @@
 <script lang="ts">
   import { ArrowRight, MapPin } from 'lucide-svelte';
-  import { Button } from '$lib/components/ui/button';
-  import { contact } from '$lib/data/contact';
+  import { Button } from '#lib/components/ui/button';
+  import { contact } from '#lib/data/contact';
 </script>
 
 <div class="navy-callout">

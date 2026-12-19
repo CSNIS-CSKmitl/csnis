@@ -1,6 +1,6 @@
 <script lang="ts">
   import { ArrowUpRight, ShieldCheck, Network, Activity } from "lucide-svelte";
-  import { Button } from "$lib/components/ui/button";
+  import { Button } from "#lib/components/ui/button";
   import HomeNetwork from "./HomeNetwork.svelte";
 </script>
 

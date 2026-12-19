@@ -1,6 +1,6 @@
 <script lang="ts">
   import { Check, Trash2 } from "lucide-svelte";
-  import type { DeviceKind } from "$lib/monitoring/types";
+  import type { DeviceKind } from "#lib/monitoring/types";
 
   let {
     editName = $bindable(""),

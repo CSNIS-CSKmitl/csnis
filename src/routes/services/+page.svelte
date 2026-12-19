@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { PageHeader } from "$lib/components/layout";
-  import { ServiceGrid } from "$lib/components/services";
+  import { PageHeader } from "#lib/components/layout";
+  import { ServiceGrid } from "#lib/components/services";
 </script>
 
 <svelte:head>

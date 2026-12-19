@@ -1,8 +1,8 @@
 import fs from "fs";
 import path from "path";
-import { initialDevices } from "$lib/monitoring/mock";
-import type { NetworkDevice, NetworkLink } from "$lib/monitoring/types";
-import { defaultOrgChartData, type OrgChartData } from "$lib/data/orgChart";
+import { initialDevices } from "#lib/monitoring/mock";
+import type { NetworkDevice, NetworkLink } from "#lib/monitoring/types";
+import { defaultOrgChartData, type OrgChartData } from "#lib/data/orgChart";
 
 export interface ServerTopologyData {
   devices: NetworkDevice[];

@@ -1,7 +1,7 @@
 <script lang="ts">
   import { AlertCircle, KeyRound, Unlock, X } from "lucide-svelte";
-  import { toast } from "$lib/toast";
-  import { extractErrorMessage } from "$lib/error";
+  import { toast } from "#lib/toast";
+  import { extractErrorMessage } from "#lib/error";
 
   let {
     open = $bindable(false),

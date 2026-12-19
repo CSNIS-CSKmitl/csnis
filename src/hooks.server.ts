@@ -1,11 +1,11 @@
-import type { Handle } from "@sveltejs/kit";
-import { ensureDataFilesExist } from "$lib/server/dataStore";
-import { writeServiceAudit } from "$lib/server/audit-log";
+import type { Handle } from "@sveltejs/kit/hooks";
+import { ensureDataFilesExist } from "#lib/server/dataStore";
+import { writeServiceAudit } from "#lib/server/audit-log";
 import {
   SERVICE_NAME,
   createHandleError,
   resolveRequestId,
-} from "$lib/server/error";
+} from "#lib/server/error";
 
 // Ensure data/topology.json and data/org-chart.json exist immediately upon server initialization
 ensureDataFilesExist();

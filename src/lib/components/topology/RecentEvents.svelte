@@ -1,6 +1,6 @@
 <script lang="ts">
-	import type { NetworkEvent } from '$lib/monitoring/types';
-	import type { OfflineIncident } from '$lib/monitoring-stats';
+	import type { NetworkEvent } from '#lib/monitoring/types';
+	import type { OfflineIncident } from '#lib/monitoring-stats';
 	import { CircleCheck, CircleX, History } from 'lucide-svelte';
 
 	let {

@@ -1,5 +1,5 @@
 import type { MonitoringProvider, NetworkSnapshot } from "./types";
-import { extractErrorInfo } from "$lib/error";
+import { extractErrorInfo } from "#lib/error";
 // Point this at a same-origin backend that normalizes vendor data to NetworkSnapshot.
 // Keep monitoring credentials on that backend; never put API secrets in client code.
 export function createApiProvider(

@@ -1,5 +1,5 @@
 ﻿<script lang="ts">
-  import type { NetworkSnapshot } from "$lib/monitoring/types";
+  import type { NetworkSnapshot } from "#lib/monitoring/types";
   import { Lock, Unlock } from "lucide-svelte";
   import TopologyNode from "./TopologyNode.svelte";
   import TopologyMapControls from "./TopologyMapControls.svelte";

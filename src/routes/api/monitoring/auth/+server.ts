@@ -3,8 +3,8 @@ import type { RequestHandler } from "./$types";
 import {
   setTopologySession,
   verifyTopologyPin,
-} from "$lib/server/topology-auth";
-import { AppError, jsonErrorResponse } from "$lib/server/error";
+} from "#lib/server/topology-auth";
+import { AppError, jsonErrorResponse } from "#lib/server/error";
 
 export const POST: RequestHandler = async (event) => {
   try {

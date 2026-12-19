@@ -1,7 +1,7 @@
 ﻿<script lang="ts">
   import { Edit3, Save, UserPlus, X } from "lucide-svelte";
-  import type { OrgNode } from "$lib/data/orgChart";
-  import { toast } from "$lib/toast";
+  import type { OrgNode } from "#lib/data/orgChart";
+  import { toast } from "#lib/toast";
   import OrgAvatarUploader from "./OrgAvatarUploader.svelte";
   import OrgNodeFormFields from "./OrgNodeFormFields.svelte";
 

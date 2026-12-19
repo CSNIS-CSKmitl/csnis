@@ -1,8 +1,8 @@
 import type { RequestHandler } from "./$types";
 import fs from "fs";
 import path from "path";
-import { getUploadedFilePath } from "$lib/server/dataStore";
-import { AppError, jsonErrorResponse } from "$lib/server/error";
+import { getUploadedFilePath } from "#lib/server/dataStore";
+import { AppError, jsonErrorResponse } from "#lib/server/error";
 
 const MIME_TYPES: Record<string, string> = {
   ".webp": "image/webp",

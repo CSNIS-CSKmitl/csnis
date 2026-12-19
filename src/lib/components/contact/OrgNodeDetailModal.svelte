@@ -11,9 +11,9 @@
     Sparkles,
     X,
   } from "lucide-svelte";
-  import type { OrgNode } from "$lib/data/orgChart";
-  import { AvatarImage } from "$lib/components/ui";
-  import { toast } from "$lib/toast";
+  import type { OrgNode } from "#lib/data/orgChart";
+  import { AvatarImage } from "#lib/components/ui";
+  import { toast } from "#lib/toast";
   import { orgCategoryConfig } from "./orgTreeHelpers";
 
   let {

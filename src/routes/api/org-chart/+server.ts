@@ -1,8 +1,8 @@
 import { json } from "@sveltejs/kit";
 import type { RequestHandler } from "./$types";
-import { defaultOrgChartData, type OrgChartData } from "$lib/data/orgChart";
-import { loadServerOrgChart, saveServerOrgChart } from "$lib/server/dataStore";
-import { AppError, jsonErrorResponse } from "$lib/server/error";
+import { defaultOrgChartData, type OrgChartData } from "#lib/data/orgChart";
+import { loadServerOrgChart, saveServerOrgChart } from "#lib/server/dataStore";
+import { AppError, jsonErrorResponse } from "#lib/server/error";
 
 export const GET: RequestHandler = async (event) => {
   try {

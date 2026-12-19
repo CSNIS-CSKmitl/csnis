@@ -1,6 +1,6 @@
 <script lang="ts">
   import { X, Plus, HardDrive } from 'lucide-svelte';
-  import type { NetworkDevice, DeviceKind } from '$lib/monitoring/types';
+  import type { NetworkDevice, DeviceKind } from '#lib/monitoring/types';
 
   let {
     open = $bindable(false),

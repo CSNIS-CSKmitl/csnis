@@ -1,12 +1,12 @@
 ﻿<script lang="ts">
-	import type { NetworkSnapshot } from '$lib/monitoring/types';
+	import type { NetworkSnapshot } from '#lib/monitoring/types';
 	import {
 		computeMonitoringStats,
 		TIME_RANGE_OPTIONS,
 		type DeviceFilter,
 		type MonitoringStatsSummary,
 		type StatsTimeRange
-	} from '$lib/monitoring-stats';
+	} from '#lib/monitoring-stats';
 	import {
 		Activity,
 		AlertTriangle,

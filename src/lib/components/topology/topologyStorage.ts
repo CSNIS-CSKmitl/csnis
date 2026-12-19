@@ -1,9 +1,9 @@
-import { extractErrorMessage } from "$lib/error";
+import { extractErrorMessage } from "#lib/error";
 import type {
   NetworkDevice,
   NetworkLink,
   NetworkSnapshot,
-} from "$lib/monitoring/types";
+} from "#lib/monitoring/types";
 
 export const TOPOLOGY_STORAGE_KEY = "csnis_custom_topology_v1";
 

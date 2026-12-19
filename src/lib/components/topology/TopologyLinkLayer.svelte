@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { NetworkDevice, NetworkLink } from "$lib/monitoring/types";
+  import type { NetworkDevice, NetworkLink } from "#lib/monitoring/types";
 
   let {
     devices,

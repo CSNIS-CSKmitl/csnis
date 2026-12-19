@@ -1,6 +1,6 @@
 <script lang="ts">
   import { Lock, Unlock, X, KeyRound, AlertCircle } from 'lucide-svelte';
-  import { extractErrorMessage } from '$lib/error';
+  import { extractErrorMessage } from '#lib/error';
 
   let { open = $bindable(false), onsuccess }: { open: boolean; onsuccess: () => void } = $props();
 

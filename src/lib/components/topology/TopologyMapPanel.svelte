@@ -1,6 +1,6 @@
 <script lang="ts">
   import { Maximize2, Minimize2, Network, Unlock } from "lucide-svelte";
-  import type { NetworkSnapshot } from "$lib/monitoring/types";
+  import type { NetworkSnapshot } from "#lib/monitoring/types";
   import TopologyMap from "./TopologyMap.svelte";
 
   let {

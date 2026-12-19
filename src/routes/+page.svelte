@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { HomeHero } from "$lib/components/home";
+  import { HomeHero } from "#lib/components/home";
 </script>
 
 <svelte:head>

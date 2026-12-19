@@ -1,5 +1,6 @@
 import { randomUUID } from "node:crypto";
-import { json, type HandleServerError, type RequestEvent } from "@sveltejs/kit";
+import { json, type RequestEvent } from "@sveltejs/kit";
+import type { HandleServerError } from "@sveltejs/kit/hooks";
 
 export const SERVICE_NAME = "csnis";
 
@@ -209,12 +210,24 @@ export function jsonErrorResponse(
 export function createHandleError(
   service: string = SERVICE_NAME,
 ): HandleServerError {
-  return ({ error, event, status, message }) => {
+  return ({ error, event, kind }) => {
     const requestId = resolveRequestId(event);
     event.locals.requestId = requestId;
 
     const effectiveStatus =
-      error instanceof AppError ? error.status : status || 500;
+      error instanceof AppError
+        ? error.status
+        : kind === "framework" || kind === "validation"
+          ? error.status
+          : typeof (error as { status?: unknown })?.status === "number"
+            ? Number((error as { status: number }).status)
+            : 500;
+    const message =
+      kind === "framework" || kind === "validation" || kind === "app"
+        ? error.message
+        : error instanceof Error
+          ? error.message
+          : "";
     const code =
       error instanceof AppError
         ? error.code

@@ -9,8 +9,8 @@
     deleteNodeFromTree,
     addNodeToTree,
     flattenAllNodes,
-  } from "$lib/data/orgChart";
-  import { toast } from "$lib/toast";
+  } from "#lib/data/orgChart";
+  import { toast } from "#lib/toast";
   import {
     downloadOrgChartJson,
     filterOrgNodes,

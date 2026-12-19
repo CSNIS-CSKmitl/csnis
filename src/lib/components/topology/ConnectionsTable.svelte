@@ -1,11 +1,11 @@
 <script lang="ts">
-	import type { NetworkSnapshot } from '$lib/monitoring/types';
+	import type { NetworkSnapshot } from '#lib/monitoring/types';
 	import {
 		computeMonitoringStats,
 		filterDevicesByDrilldown,
 		type DeviceFilter,
 		type StatsTimeRange
-	} from '$lib/monitoring-stats';
+	} from '#lib/monitoring-stats';
 	import StatusBadge from './StatusBadge.svelte';
 
 	let {

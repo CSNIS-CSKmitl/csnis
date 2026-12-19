@@ -9,8 +9,8 @@
     Download,
     Upload,
   } from "lucide-svelte";
-  import { Button } from "$lib/components/ui/button";
-  import { Switch } from "$lib/components/ui/switch";
+  import { Button } from "#lib/components/ui/button";
+  import { Switch } from "#lib/components/ui/switch";
 
   let {
     autoRefresh,

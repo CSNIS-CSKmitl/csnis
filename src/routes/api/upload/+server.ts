@@ -1,8 +1,8 @@
 import { json } from "@sveltejs/kit";
 import type { RequestHandler } from "./$types";
 import path from "path";
-import { saveUploadedFile } from "$lib/server/dataStore";
-import { AppError, jsonErrorResponse } from "$lib/server/error";
+import { saveUploadedFile } from "#lib/server/dataStore";
+import { AppError, jsonErrorResponse } from "#lib/server/error";
 
 export const POST: RequestHandler = async (event) => {
   const { request } = event;

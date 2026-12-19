@@ -1,6 +1,6 @@
 <script lang="ts">
   import { MapPin, Network } from "lucide-svelte";
-  import { contact } from "$lib/data/contact";
+  import { contact } from "#lib/data/contact";
 </script>
 
 <section class="overflow-hidden rounded-2xl border border-border bg-card">

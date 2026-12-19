@@ -1,13 +1,13 @@
 <script lang="ts">
   import { onMount } from "svelte";
   import { ArrowUpRight, Network } from "lucide-svelte";
-  import { PageHeader } from "$lib/components/layout";
-  import { ArchitectureOverview, NetworkInventory } from "$lib/components/infrastructure";
-  import { Button } from "$lib/components/ui/button";
-  import { initialDevices } from "$lib/monitoring/mock";
-  import { createApiProvider } from "$lib/monitoring/api";
-  import { createPoller } from "$lib/monitoring/poller";
-  import type { NetworkDevice, NetworkSnapshot } from "$lib/monitoring/types";
+  import { PageHeader } from "#lib/components/layout";
+  import { ArchitectureOverview, NetworkInventory } from "#lib/components/infrastructure";
+  import { Button } from "#lib/components/ui/button";
+  import { initialDevices } from "#lib/monitoring/mock";
+  import { createApiProvider } from "#lib/monitoring/api";
+  import { createPoller } from "#lib/monitoring/poller";
+  import type { NetworkDevice, NetworkSnapshot } from "#lib/monitoring/types";
 
   let snapshot = $state<NetworkSnapshot | null>(null);
 

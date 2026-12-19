@@ -5,8 +5,8 @@ import {
   Server,
   ShieldCheck,
 } from "lucide-svelte";
-import type { OrgChartData, OrgNode } from "$lib/data/orgChart";
-import { extractErrorMessage } from "$lib/error";
+import type { OrgChartData, OrgNode } from "#lib/data/orgChart";
+import { extractErrorMessage } from "#lib/error";
 
 export const ORG_STORAGE_KEY = "csnis_custom_org_chart_v1";
 

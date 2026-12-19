@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { services } from '$lib/data/services';
+  import { services } from '#lib/data/services';
   import ServiceCard from './ServiceCard.svelte';
 </script>
 

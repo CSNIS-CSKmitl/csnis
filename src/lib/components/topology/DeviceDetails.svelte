@@ -1,5 +1,5 @@
 ﻿<script lang="ts">
-  import type { NetworkDevice, DeviceKind } from "$lib/monitoring/types";
+  import type { NetworkDevice, DeviceKind } from "#lib/monitoring/types";
   import StatusBadge from "./StatusBadge.svelte";
   import DeviceEditForm from "./DeviceEditForm.svelte";
   import {
@@ -11,9 +11,9 @@
     X,
     XCircle,
   } from "lucide-svelte";
-  import { toast } from "$lib/toast";
-  import { extractErrorMessage } from "$lib/error";
-  import type { DeviceUptimeStat, OfflineIncident } from "$lib/monitoring-stats";
+  import { toast } from "#lib/toast";
+  import { extractErrorMessage } from "#lib/error";
+  import type { DeviceUptimeStat, OfflineIncident } from "#lib/monitoring-stats";
 
   let {
     device,

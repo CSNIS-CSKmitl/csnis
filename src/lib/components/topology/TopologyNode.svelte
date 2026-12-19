@@ -1,6 +1,6 @@
 <script lang="ts">
   import { Network, Router, ShieldCheck, Wifi, Server, Cable, Move, Link, Scaling } from 'lucide-svelte';
-  import type { NetworkDevice } from '$lib/monitoring/types';
+  import type { NetworkDevice } from '#lib/monitoring/types';
 
   let {
     device,
