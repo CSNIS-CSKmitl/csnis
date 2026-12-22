@@ -33,6 +33,26 @@ import {
   recordMonitoringSamples,
 } from "#lib/server/monitoring-store";
 
+function isBlockedProbeHost(host: string): boolean {
+  const lower = host.trim().toLowerCase().replace(/^\[|\]$/g, "");
+  if (!lower) return true;
+  if (
+    lower === "localhost" ||
+    lower.endsWith(".localhost") ||
+    lower === "0.0.0.0" ||
+    lower === "::1" ||
+    lower === "::" ||
+    lower.startsWith("127.") ||
+    lower.startsWith("169.254.") ||
+    lower.startsWith("fe80:") ||
+    lower.startsWith("::ffff:127.") ||
+    lower.startsWith("::ffff:169.254.")
+  ) {
+    return true;
+  }
+  return false;
+}
+
 // Genuine ICMP / HTTP Probe helper function (No Mock Data)
 async function probeTarget(
   address: string,
@@ -57,9 +77,16 @@ async function probeTarget(
     // Real HTTP / HTTPS Probe
     const start = Date.now();
     return new Promise((resolve) => {
-      const isHttps = address.startsWith("https://");
       try {
-        const parsed = new URL(address);
+        const parsed = new URL(trimmed);
+        if (
+          (parsed.protocol !== "http:" && parsed.protocol !== "https:") ||
+          isBlockedProbeHost(parsed.hostname)
+        ) {
+          resolve({ status: "offline", latency: 0 });
+          return;
+        }
+        const isHttps = parsed.protocol === "https:";
         const client = isHttps ? https : http;
         const req = client.request(
           {
@@ -93,16 +120,21 @@ async function probeTarget(
   }
 
   // Real System ICMP Ping Probe for IP addresses / hostnames
-  const cleanHost = address
-    .trim()
+  const cleanHost = trimmed
     .replace(/^https?:\/\//, "")
     .split("/")[0]
     .split(":")[0];
+  if (
+    !/^[a-zA-Z0-9][a-zA-Z0-9.-]{0,252}$/.test(cleanHost) ||
+    isBlockedProbeHost(cleanHost)
+  ) {
+    return { status: "offline", latency: 0 };
+  }
   const isWindows = process.platform === "win32";
   const pingCommand = "ping";
   const pingArgs = isWindows
     ? ["-n", "1", "-w", "1500", cleanHost]
-    : ["-c", "1", "-W", "2", cleanHost];
+    : ["-c", "1", "-W", "2", "--", cleanHost];
 
   try {
     const start = Date.now();
@@ -164,7 +196,7 @@ async function fetchOpnsenseStats(): Promise<{
     const client = isHttps ? https : http;
     const authHeader =
       "Basic " + Buffer.from(`${key}:${secret}`).toString("base64");
-    const rejectUnauthorized = process.env.OPNSENSE_VERIFY_SSL === "true";
+    const rejectUnauthorized = process.env.OPNSENSE_VERIFY_SSL !== "false";
 
     return new Promise((resolve) => {
       const req = client.request(

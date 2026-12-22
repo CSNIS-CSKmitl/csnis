@@ -17,6 +17,13 @@ export const handle: Handle = async ({ event, resolve }) => {
   const response = await resolve(event);
   try {
     response.headers.set("x-request-id", requestId);
+    response.headers.set("X-Frame-Options", "SAMEORIGIN");
+    response.headers.set("X-Content-Type-Options", "nosniff");
+    response.headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
+    response.headers.set(
+      "Permissions-Policy",
+      "camera=(), microphone=(), geolocation=()",
+    );
   } catch {
     // Ignore if response headers are immutable for this response type
   }

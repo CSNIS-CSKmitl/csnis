@@ -46,7 +46,7 @@
       } else {
         pinError = extractErrorMessage(
           data,
-          "Admin PIN ไม่ถูกต้อง (รหัสเริ่มต้นคือ 1234)",
+          "Admin PIN ไม่ถูกต้อง",
         );
       }
     } catch {
@@ -124,7 +124,7 @@
             id="admin-pin-org"
             type="password"
             bind:value={pin}
-            placeholder="ป้อนรหัส PIN (เริ่มต้น: 1234)"
+            placeholder="ป้อนรหัส Admin PIN"
             autocomplete="current-password"
             required
             class="w-full rounded-xl border border-input bg-muted/50 px-3.5 py-2 text-xs text-foreground focus:border-ring focus:bg-card focus:outline-hidden"

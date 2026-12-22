@@ -10,7 +10,6 @@ const MIME_TYPES: Record<string, string> = {
   ".jpg": "image/jpeg",
   ".jpeg": "image/jpeg",
   ".gif": "image/gif",
-  ".svg": "image/svg+xml",
 };
 
 export const GET: RequestHandler = async (event) => {
@@ -38,15 +37,20 @@ export const GET: RequestHandler = async (event) => {
 
   try {
     const ext = path.extname(filename).toLowerCase();
-    const mime = MIME_TYPES[ext] || "application/octet-stream";
+    const mime = MIME_TYPES[ext];
     const fileBuffer = fs.readFileSync(filePath);
 
-    return new Response(fileBuffer, {
-      headers: {
-        "Content-Type": mime,
-        "Cache-Control": "public, max-age=31536000, immutable",
-      },
-    });
+    const headers: Record<string, string> = {
+      "Content-Type": mime || "application/octet-stream",
+      "X-Content-Type-Options": "nosniff",
+      "Cache-Control": "public, max-age=31536000, immutable",
+    };
+    if (!mime) {
+      headers["Content-Disposition"] = "attachment";
+      headers["Content-Security-Policy"] = "sandbox";
+    }
+
+    return new Response(fileBuffer, { headers });
   } catch (err) {
     if ((err as NodeJS.ErrnoException)?.code === "ENOENT") {
       return jsonErrorResponse(

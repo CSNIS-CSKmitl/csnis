@@ -15,7 +15,7 @@ function signature(expires: string) {
 export function setTopologySession(event: RequestEvent) {
   const expires = String(Math.floor(Date.now() / 1000) + MAX_AGE);
   event.cookies.set(COOKIE, `${expires}.${signature(expires)}`, {
-    path: "/api/monitoring",
+    path: "/",
     httpOnly: true,
     secure: event.url.protocol === "https:",
     sameSite: "strict",
@@ -24,6 +24,7 @@ export function setTopologySession(event: RequestEvent) {
 }
 
 export function clearTopologySession(event: RequestEvent) {
+  event.cookies.delete(COOKIE, { path: "/" });
   event.cookies.delete(COOKIE, { path: "/api/monitoring" });
 }
 

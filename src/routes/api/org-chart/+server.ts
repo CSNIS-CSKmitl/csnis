@@ -2,6 +2,7 @@ import { json } from "@sveltejs/kit";
 import type { RequestHandler } from "./$types";
 import { defaultOrgChartData, type OrgChartData } from "#lib/data/orgChart";
 import { loadServerOrgChart, saveServerOrgChart } from "#lib/server/dataStore";
+import { hasTopologySession } from "#lib/server/topology-auth";
 import { AppError, jsonErrorResponse } from "#lib/server/error";
 
 export const GET: RequestHandler = async (event) => {
@@ -20,6 +21,15 @@ export const GET: RequestHandler = async (event) => {
 };
 
 export const POST: RequestHandler = async (event) => {
+  if (!hasTopologySession(event)) {
+    return jsonErrorResponse(
+      new AppError("Admin authentication required.", {
+        status: 401,
+        code: "ORG_CHART_AUTH_REQUIRED",
+      }),
+      { event },
+    );
+  }
   const { request } = event;
   try {
     let body: {

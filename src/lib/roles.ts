@@ -131,7 +131,6 @@ export function formatDisplayRole(userOrRoles: any): DisplayRole {
 
 export function isCsnisAdmin(user: any): boolean {
   if (!user) return false;
-  if (user.email === "log@cskmitl.com") return true;
   const roles = getUserRoles(user);
   return (
     roles.includes("admin") ||

@@ -82,7 +82,7 @@
             id="admin-pin-input"
             type="password"
             bind:value={pin}
-            placeholder="ป้อนรหัส PIN (เริ่มต้น: 1234)"
+            placeholder="ป้อนรหัส Admin PIN"
             class="input-field"
             autocomplete="current-password"
             required
